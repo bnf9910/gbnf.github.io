@@ -227,7 +227,7 @@ export function Hero() {
       <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }} />
 
       <img
-        src="/bnf-logo-dark.png"
+        src="/bnf-logo-light.png"
         alt="BnF"
         style={{
           position: 'absolute',

@@ -72,7 +72,7 @@ export function Navigation() {
         }}
       >
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <img src="/bnf-logo-dark.png" alt="BnF" style={{ width: 32, height: 32, objectFit: 'contain' }} />
+          <img src="/bnf-logo-mark-light.png" alt="BnF" style={{ width: 28, height: 28, objectFit: 'contain' }} />
           <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, letterSpacing: '.04em', color: 'var(--ink)' }}>
             BnF
           </span>

@@ -56,6 +56,7 @@ const fieldInput: React.CSSProperties = {
 export default function ContactClient({ m }: { m: Msg }) {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorDetail, setErrorDetail] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -81,10 +82,24 @@ export default function ContactClient({ m }: { m: Msg }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error('Failed');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        // Surface specific error info for debugging
+        console.error('[contact] submission failed:', res.status, json);
+        if (json?.issues && Array.isArray(json.issues)) {
+          // Show first validation issue (e.g. "Message too short")
+          const first = json.issues[0];
+          setErrorDetail(`${first.path?.join('.') || 'field'}: ${first.message}`);
+        } else if (json?.error) {
+          setErrorDetail(json.error);
+        }
+        throw new Error('Failed');
+      }
       setStatus('success');
+      setErrorDetail('');
       (e.target as HTMLFormElement).reset();
-    } catch {
+    } catch (err) {
+      console.error('[contact] error:', err);
       setStatus('error');
     } finally {
       setSubmitting(false);
@@ -167,7 +182,7 @@ export default function ContactClient({ m }: { m: Msg }) {
             )}
             {status === 'error' && (
               <div style={{ gridColumn: '1 / -1', fontSize: 14, color: '#dc2626', padding: '12px 0' }}>
-                ERROR — please try again later.
+                ERROR — please try again later.{errorDetail ? ` (${errorDetail})` : ''}
               </div>
             )}
 
