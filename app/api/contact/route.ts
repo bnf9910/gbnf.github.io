@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
     // 1. 회사로 알림 메일 발송
     const resend = getResend();
     const notificationRes = await resend.emails.send({
-      from: `B&F Website <${RESEND_FROM}>`,
+      from: `BnF Website <${RESEND_FROM}>`,
       to: RESEND_TO,
       replyTo: data.email,
       subject: `[B&F Inquiry] ${data.company} — ${data.name}`,
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
     // 2. 사용자 자동 응답 메일 발송
     const autoReplySubject = getAutoReplySubject(data.locale);
     await resend.emails.send({
-      from: `B&F <${RESEND_FROM}>`,
+      from: `BnF <${RESEND_FROM}>`,
       to: data.email,
       subject: autoReplySubject,
       react: ContactAutoReply({ name: data.name, locale: data.locale }),
