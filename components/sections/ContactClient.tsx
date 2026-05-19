@@ -203,7 +203,7 @@ export default function ContactClient({ m }: { m: Msg }) {
                 display: 'inline-flex', alignItems: 'center', gap: 10,
                 opacity: submitting ? 0.5 : 1,
               }}>
-                {submitting ? '…' : m.submit} →
+                {submitting ? '…' : m.submit}
               </button>
             </div>
           </form>
