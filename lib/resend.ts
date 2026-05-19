@@ -12,7 +12,7 @@ let _resend: Resend | null = null;
 export function getResend(): Resend {
   if (_resend) return _resend;
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY?.replace(/[\r\n\t\s]+/g, '').trim();
   if (!apiKey) {
     throw new Error(
       '[resend] RESEND_API_KEY is not set. Configure it in your environment to enable email features.'
@@ -23,5 +23,15 @@ export function getResend(): Resend {
   return _resend;
 }
 
-export const RESEND_FROM = process.env.RESEND_FROM || 'noreply@gbnf.kr';
-export const RESEND_TO = process.env.RESEND_TO || 'info@gbnf.kr';
+/**
+ * Trim whitespace AND newlines/control characters from environment variable values.
+ * Vercel users sometimes paste values with trailing newlines, which break email
+ * recipient/sender parsing in Resend.
+ */
+function clean(value: string | undefined, fallback: string): string {
+  if (!value) return fallback;
+  return value.replace(/[\r\n\t\s]+/g, ' ').trim();
+}
+
+export const RESEND_FROM = clean(process.env.RESEND_FROM, 'noreply@gbnf.kr');
+export const RESEND_TO = clean(process.env.RESEND_TO, 'info@gbnf.kr');
