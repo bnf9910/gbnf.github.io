@@ -40,3 +40,153 @@ input, textarea, select { font-family: inherit; font-size: inherit; color: inher
 
 .section-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-500); display: flex; align-items: center; gap: 14px; }
 .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gray-400); }
+
+/* =================================================================
+   MOBILE RESPONSIVE — overrides inline styles for screens <= 768px
+   ================================================================= */
+@media (max-width: 768px) {
+  body { font-size: 15px; line-height: 1.6; }
+
+  /* All sections — reduce horizontal padding */
+  section {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Page hero — top padding shorter, title smaller */
+  section[style*="padding: 160px"],
+  section[style*="160px 48px"] {
+    padding-top: 110px !important;
+    padding-bottom: 50px !important;
+  }
+
+  /* All h1 — shrink for mobile */
+  h1 {
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* All h2 */
+  h2 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* All h3 */
+  h3 {
+    font-size: 18px !important;
+  }
+
+  /* Body paragraphs */
+  p {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Page lede paragraphs */
+  section p[style*="fontSize: 19"],
+  section p[style*="font-size: 19"] {
+    font-size: 16px !important;
+  }
+
+  /* All grid layouts → single column */
+  section [style*="gridTemplateColumns"],
+  section [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  /* All forms — single column inputs */
+  form[style*="gridTemplateColumns"],
+  form[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  /* Form submit row — stack vertically */
+  form > div[style*="justifyContent: space-between"],
+  form > div[style*="justify-content: space-between"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+
+  form > div[style*="justifyContent: space-between"] button,
+  form > div[style*="justify-content: space-between"] button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Reduce huge paddings everywhere */
+  section[style*="padding: '120px"],
+  section[style*="padding:120px"],
+  section[style*="120px 48px"] {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  section[style*="80px 48px"] {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+  }
+
+  /* Navigation — make logo+menu fit */
+  nav[style*="position: fixed"],
+  nav[style*="position:fixed"] {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Reduce gaps */
+  section [style*="gap: 96"] { gap: 32px !important; }
+  section [style*="gap: 64"] { gap: 28px !important; }
+  section [style*="gap: 48"] { gap: 24px !important; }
+  section [style*="gap: 32"] { gap: 20px !important; }
+
+  /* Featured case results / stats blocks: single column */
+  [style*="gridTemplateColumns: 'repeat(3"],
+  [style*="gridTemplateColumns: 'repeat(4"],
+  [style*="grid-template-columns:repeat(3"],
+  [style*="grid-template-columns:repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* CTA banner headline */
+  section[style*="background: 'var(--ink)'"] h2,
+  section[style*="background:var(--ink)"] h2 {
+    font-size: 32px !important;
+  }
+
+  /* Scope cards stack */
+  [style*="gridTemplateColumns: 'repeat(2"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Stat numbers — reduce size */
+  [style*="fontSize: 64"], [style*="font-size:64"] { font-size: 40px !important; }
+  [style*="fontSize: 56"], [style*="font-size:56"] { font-size: 36px !important; }
+  [style*="fontSize: 48"], [style*="font-size:48"] { font-size: 32px !important; }
+  [style*="fontSize: 38"], [style*="font-size:38"] { font-size: 26px !important; }
+  [style*="fontSize: 32"], [style*="font-size:32"] { font-size: 24px !important; }
+
+  /* Hero canvas — keep but smaller height */
+  .hero-canvas-section { min-height: 70vh !important; }
+
+  /* Hidden on mobile: desktop-only side decorations */
+  .desktop-only { display: none !important; }
+
+  /* Page hero breadcrumb */
+  nav[style*="marginBottom: 32"] {
+    margin-bottom: 20px !important;
+  }
+}
+
+/* Tablet — small adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  section {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+  h1 { font-size: 56px !important; }
+}

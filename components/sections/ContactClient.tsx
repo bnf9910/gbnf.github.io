@@ -136,7 +136,7 @@ export default function ContactClient({ m }: { m: Msg }) {
               <InfoRow label={m.label.phoneL} value="02-588-9910" href="tel:0225889910" />
               <InfoRow label={m.label.locationL} value={m.addressValue} />
               <InfoRow label={m.label.hoursL} value={m.hoursValue} />
-              <InfoRow label={m.label.careersL} value="careers@gbnf.kr" href="mailto:careers@gbnf.kr" />
+              <InfoRow label={m.label.careersL} value="info@gbnf.kr" href="mailto:info@gbnf.kr" />
             </div>
           </div>
 
