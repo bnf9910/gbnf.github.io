@@ -1,13 +1,20 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Arrow } from '@/components/site/Arrow';
 import { Cta } from '@/components/site/Cta';
 import { Mesh } from '@/components/site/Mesh';
 import { PhotoRow } from '@/components/site/PhotoRow';
+import { SeoulMap } from '@/components/site/SeoulMap';
 import { SITE } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
 import garden from '@/public/media/studio-garden.jpg';
 
 type Props = { params: Promise<{ locale: string }> };
+
+/** Opens the studio address as a search in Google Maps. */
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region}`,
+)}`;
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
@@ -68,20 +75,25 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="section">
-        <div className="head" style={{ marginBottom: 0 }}>
+        <div className="split">
           <div>
             <span className="kicker">{t('about.placesLabel')}</span>
             <h2 className="h2">{t('about.seoul')}</h2>
+            <div className="lead">
+              <p>{t('contact.address')}</p>
+              <p>
+                <a href={SITE.phoneHref}>{SITE.phone}</a>
+              </p>
+              <p>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </p>
+            </div>
+            <a className="text-link" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+              {t('about.mapLink')}
+              <Arrow />
+            </a>
           </div>
-          <div className="lead">
-            <p>{t('contact.address')}</p>
-            <p>
-              <a href={SITE.phoneHref}>{SITE.phone}</a>
-            </p>
-            <p>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </p>
-          </div>
+          <SeoulMap caption={t('about.mapCaption')} pinLabel={t('about.mapPin')} />
         </div>
       </section>
 

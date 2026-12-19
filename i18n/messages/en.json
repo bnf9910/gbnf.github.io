@@ -735,7 +735,10 @@
     ],
     "studioLabel": "The studio",
     "placesLabel": "Where we are",
-    "seoul": "Seoul"
+    "seoul": "Seoul",
+    "mapCaption": "Simplified map of Seoul, not to scale. The studio is in Gangnam, south of the Han River.",
+    "mapLink": "Open in Google Maps",
+    "mapPin": "B&F Studio"
   },
   "contact": {
     "title": "Start a project.",
