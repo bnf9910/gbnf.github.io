@@ -7,26 +7,7 @@ import { Link, usePathname } from '@/i18n/routing';
 export function Header() {
   const t = useTranslations('nav');
   const pathname = usePathname();
-  const isHome = pathname === '/' || pathname === '/concepts/signal';
-
-  // On the home page the header sits on the dark hero until it is scrolled past.
-  const [solid, setSolid] = useState(!isHome);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!isHome) {
-      setSolid(true);
-      return;
-    }
-    const onScroll = () => setSolid(window.scrollY > window.innerHeight - 96);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [isHome]);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -46,32 +27,27 @@ export function Header() {
 
   return (
     <>
-      <header className={`hdr${solid ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
-        <Link href="/" className="hdr-brand" aria-label={t('home')}>
-          <img className="mark-light" src="/bnf-mark-white.png" alt="" width={18} height={26} />
-          <img className="mark-dark" src="/bnf-logo-mark-light.png" alt="" width={21} height={26} />
+      <header className="bar">
+        <Link href="/" className="logo" aria-label={t('home')}>
+          <img src="/bnf-logo-mark-light.png" alt="" width={19} height={24} />
           <span>B&amp;F</span>
         </Link>
 
-        <nav className="hdr-nav">
+        <nav className="bar-nav">
           {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
-            >
+            <Link key={item.href} href={item.href} aria-current={pathname.startsWith(item.href) ? 'page' : undefined}>
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hdr-right">
-          <Link href="/contact" className="hdr-contact btn btn-line" style={{ minHeight: 40, padding: '0 18px' }}>
+        <div className="bar-right">
+          <Link href="/contact" className="btn">
             {t('contact')}
           </Link>
           <button
             type="button"
-            className="hdr-menu"
+            className="bar-menu"
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((v) => !v)}
@@ -93,9 +69,9 @@ export function Header() {
               {t('contact')}
             </Link>
           </nav>
-          <div className="menu-foot">
-            <a href="mailto:info@gbnf.kr">info@gbnf.kr</a>
-            </div>
+          <a className="menu-foot" href="mailto:info@gbnf.kr">
+            info@gbnf.kr
+          </a>
         </div>
       )}
     </>

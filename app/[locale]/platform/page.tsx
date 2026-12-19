@@ -1,63 +1,119 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Arrow } from '@/components/site/Arrow';
+import { Mesh } from '@/components/site/Mesh';
 import { PlatformMock } from '@/components/site/PlatformMock';
 import { buildMetadata } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
+type Item = { title: string; text: string };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  return buildMetadata({
-    title: t('nav.platform'),
-    description: t('platform.lede'),
-    locale,
-    path: '/platform',
-  });
+  return buildMetadata({ title: t('nav.platform'), description: t('platform.lede'), locale, path: '/platform' });
 }
 
 export default async function PlatformPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'platform' });
-  const features = t.raw('features') as Array<{ title: string; text: string }>;
+  const features = t.raw('features') as Item[];
+  const flow = t.raw('flow') as Item[];
+  const principles = t.raw('principles') as Item[];
 
   return (
     <>
-      <section className="page-hero wrap">
-        <div className="grid">
-          <p className="t-label">
-            <span className="dot" />
+      <section className="hero">
+        <Mesh />
+        <div className="hero-text">
+          <span className="chip">
+            <i />
             {t('status')}
-          </p>
-          <h1 className="t-title">{t('title')}</h1>
-          <p className="t-lead">{t('lede')}</p>
+          </span>
+          <h1 className="h1" style={{ fontSize: 'clamp(36px, 4.4vw, 68px)' }}>
+            {t('title')}
+          </h1>
+          <p className="lead">{t('lede')}</p>
+          <div className="actions">
+            <Link href="/contact" className="btn big">
+              {t('cta')}
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+        <div className="hero-ui">
+          <PlatformMock />
+          <p className="caption">{t('illustration')}</p>
         </div>
       </section>
 
-      <section className="plat-stage on-ink wrap">
-        <PlatformMock caption={t('illustration')} />
-      </section>
-
-      <section className="wrap" aria-label={t('featuresLabel')}>
-        {features.map((f, i) => (
-          <article key={f.title} className="std grid">
-            <span className="num">{i + 1}</span>
-            <div className="std-head">
-              <h2 className="t-h2">{f.title}</h2>
+      <section className="section tint">
+        <div className="head">
+          <div>
+            <span className="kicker">{t('featuresLabel')}</span>
+            <h2 className="h2">{t('featuresTitle')}</h2>
+          </div>
+        </div>
+        <div className="cards c3">
+          {features.map((f, i) => (
+            <div key={f.title} className="card">
+              <span className="num">{i + 1}</span>
+              <h3 className="h3">{f.title}</h3>
+              <p>{f.text}</p>
             </div>
-            <p className="std-text">{f.text}</p>
-          </article>
-        ))}
+          ))}
+          <Link href="/contact" className="tile promo" style={{ minHeight: 0 }}>
+            <span className="kicker">{t('status')}</span>
+            <h3 className="h3">{t('cta')}</h3>
+            <p>{t('forText')}</p>
+          </Link>
+        </div>
       </section>
 
-      <section className="sector section wrap rule">
-        <div className="grid">
-          <p className="t-label">{t('forLabel')}</p>
-          <div className="sector-body">
-            <p className="t-big">{t('forText')}</p>
-            <Link href="/contact" className="btn btn-ink" style={{ marginTop: 'clamp(28px, 3vw, 44px)' }}>
+      <section className="section">
+        <div className="head">
+          <div>
+            <span className="kicker">{t('flowLabel')}</span>
+            <h2 className="h2">{t('flowTitle')}</h2>
+          </div>
+        </div>
+        <ol className="flow">
+          {flow.map((f, i) => (
+            <li key={f.title} className="card">
+              <span className="kicker">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="h3">{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="section dark">
+        <div className="head">
+          <div>
+            <span className="kicker">{t('principlesLabel')}</span>
+            <h2 className="h2">{t('principlesTitle')}</h2>
+          </div>
+        </div>
+        <div className="cards c2">
+          {principles.map((p) => (
+            <div key={p.title} className="card">
+              <h3 className="h3">{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="head" style={{ marginBottom: 0 }}>
+          <div>
+            <span className="kicker">{t('forLabel')}</span>
+            <h2 className="h2">{t('forText')}</h2>
+          </div>
+          <div>
+            <Link href="/contact" className="btn big">
               {t('cta')}
               <Arrow />
             </Link>

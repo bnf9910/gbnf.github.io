@@ -132,8 +132,8 @@ export function ContactForm() {
       </div>
 
       <div className="form-foot">
-        <p className="t-small muted">{t('note')}</p>
-        <button type="submit" className="btn btn-ink" disabled={status.kind === 'sending'}>
+        <p>{t('note')}</p>
+        <button type="submit" className="btn big" disabled={status.kind === 'sending'}>
           {status.kind === 'sending' ? t('sending') : t('submit')}
           <Arrow />
         </button>

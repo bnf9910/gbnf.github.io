@@ -8,29 +8,23 @@
 ```
 app/
 ├── [locale]/
-│   ├── page.tsx              # 홈 (히어로 모션 + Front/Back + 방법론 + 스튜디오)
+│   ├── page.tsx              # 홈 (히어로 + 서비스 + 진행 순서 + Data Science + 스튜디오)
 │   ├── services/             # 서비스 목록, [slug] 상세 (Front 3개, Back 4개)
 │   ├── platform/             # 고객용 플랫폼 소개 (개발 중)
-│   ├── data-science/         # 측정 기준 6가지, 용어 정의, 참고 문헌
+│   ├── data-science/         # 근거 수준, 기준 6가지, 테스트 설계, 방법, 용어, 참고 문헌
 │   ├── about/                # 스튜디오 소개
 │   ├── contact/              # 문의 폼
 │   └── layout.tsx
 ├── api/contact/route.ts      # 문의 접수 (Resend 메일 + 선택적으로 Supabase 저장)
 ├── globals.css               # 전체 스타일
 ├── robots.ts, sitemap.ts
-components/site/              # Header, Footer, ContactForm, Arrow
+components/site/              # Header, Footer, ContactForm, PlatformMock, ServiceGlyph 등
 i18n/messages/en.json         # 모든 문구
 lib/site.ts                   # 회사 정보, 서비스 목록
-lib/references.ts             # 방법론 페이지 참고 문헌
+lib/references.ts             # Data Science 페이지 참고 문헌 (번호는 목록 순서)
 public/media/                 # 스튜디오 사진
 supabase/leads.sql            # 문의 저장 테이블 (선택)
 ```
-
-## 디자인 시안 (임시)
-
-`/concepts` 는 홈 디자인 시안 7종을 골라 볼 수 있는 목록이고, `/concepts/signal` ~ `/concepts/field` 가
-각 시안입니다. 검색엔진에 노출되지 않으며, 시안이 정해지면 `app/[locale]/concepts`,
-`components/concepts`, `lib/concepts.ts`, `public/concepts` 를 지웁니다.
 
 ## 실행
 
@@ -66,7 +60,9 @@ npm run build
 ## 문구와 수치에 대한 원칙
 
 사이트의 헤드라인이 "Data decides" 이므로, 확인되지 않은 수치·사례·연혁은 넣지 않습니다.
-히어로의 막대그래프는 그래픽이며 실제 성과 수치가 아닙니다.
+플랫폼 화면 그림에는 숫자가 없으며 "개발 중"으로 표시합니다.
+Data Science 페이지의 문장은 `lib/references.ts` 의 문헌 번호와 연결되어 있으므로,
+문헌을 추가할 때는 목록 끝에 붙입니다.
 
 ## 기술
 

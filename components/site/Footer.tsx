@@ -1,16 +1,16 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { SITE } from '@/lib/site';
+import { SERVICE_SLUGS, SITE } from '@/lib/site';
 
 export function Footer() {
   const t = useTranslations();
 
   return (
-    <footer className="ftr on-ink wrap">
-      <div className="grid">
-        <p className="ftr-brand">{t('footer.statement')}</p>
+    <footer className="foot">
+      <div className="foot-grid">
+        <p className="foot-brand">{t('footer.statement')}</p>
 
-        <div className="ftr-col">
+        <div>
           <h3>{t('footer.sitemap')}</h3>
           <ul>
             <li>
@@ -31,8 +31,19 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="ftr-col">
-          <h3>{t('footer.seoul')}</h3>
+        <div>
+          <h3>{t('footer.servicesTitle')}</h3>
+          <ul>
+            {SERVICE_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link href={`/services/${slug}`}>{t(`services.items.${slug}.name`)}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3>{t('footer.contactTitle')}</h3>
           <ul>
             <li>{t('footer.address')}</li>
             <li>
@@ -43,16 +54,9 @@ export function Footer() {
             </li>
           </ul>
         </div>
-
-        <div className="ftr-col">
-          <h3>{t('footer.la')}</h3>
-          <ul>
-            <li>{t('footer.laStatus')}</li>
-          </ul>
-        </div>
       </div>
 
-      <div className="ftr-base">
+      <div className="foot-base">
         <span>{t('footer.copyright')}</span>
         <span>gbnf.kr</span>
       </div>

@@ -2,7 +2,7 @@
 
 > B&F (Back & Front) is a marketing and technology company based in Gangnam, Seoul. It runs campaigns, content and events, and builds the data, automation, software and infrastructure behind them. Its working principle: AI assists, data decides.
 
-B&F began as a marketing agency for clinics and beauty brands in Seoul and now also builds measurement systems and software. It is preparing its own brands in Los Angeles.
+B&F began as a marketing agency for clinics and beauty brands in Seoul and now also builds measurement systems and software.
 
 ## Services
 
@@ -21,9 +21,9 @@ Back (what makes it work)
 
 B&F Platform is client software in development: campaigns, content approvals, spend and results on one screen, with the source of every figure.
 
-## Method
+## Data Science
 
-B&F states six measurement standards on its Method page, each tied to published research: set the metric before the campaign, separate what the ad caused from what would have happened anyway, run experiments properly, report uncertainty, say when data cannot answer, and label models as models.
+B&F publishes how it measures: four levels of evidence (randomised experiment, quasi-experiment, statistical model, platform-reported attribution), six reporting standards, how a test is designed before it runs, the methods it draws on with their assumptions, and definitions of the terms used in reports. Each statement cites published research.
 
 ## Pages
 

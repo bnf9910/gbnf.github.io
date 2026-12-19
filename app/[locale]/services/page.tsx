@@ -1,6 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Arrow } from '@/components/site/Arrow';
+import { Cta } from '@/components/site/Cta';
+import { Mesh } from '@/components/site/Mesh';
+import { ServiceGlyph } from '@/components/site/ServiceGlyph';
 import { BACK, FRONT, type ServiceSlug } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 
@@ -9,12 +12,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  return buildMetadata({
-    title: t('nav.services'),
-    description: t('services.lede'),
-    locale,
-    path: '/services',
-  });
+  return buildMetadata({ title: t('nav.services'), description: t('services.lede'), locale, path: '/services' });
 }
 
 export default async function ServicesPage({ params }: Props) {
@@ -23,29 +21,36 @@ export default async function ServicesPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'services' });
 
   const group = (slugs: readonly ServiceSlug[], word: string, sub: string, dark: boolean) => (
-    <section className={`svc-group wrap${dark ? ' on-ink' : ' rule'}`}>
-      <div className="svc-group-head">
-        <h2 className="fb-word">{word}</h2>
-        <p className="t-lead">{sub}</p>
+    <section className={`section ${dark ? 'dark' : 'tint'}`}>
+      <div className="group-head">
+        <h2 className="h1">{word}</h2>
+        <p className="lead">{sub}</p>
       </div>
       {slugs.map((slug) => (
-        <article key={slug} className="svc-row grid">
-          <h3 className="svc-name t-h2">
-            <Link href={`/services/${slug}`}>
-              {t(`items.${slug}.name`)}
-              <Arrow />
-            </Link>
-          </h3>
-          <div className="svc-body">
-            <p>{t(`items.${slug}.summary`)}</p>
-            <ul>
+        <article key={slug} className="card svc" id={slug}>
+          <div className="svc-name">
+            <ServiceGlyph slug={slug} />
+            <div>
+              <h3 className="h2" style={{ fontSize: 'clamp(26px, 2.8vw, 42px)' }}>
+                {t(`items.${slug}.name`)}
+              </h3>
+              <p>{t(`items.${slug}.summary`)}</p>
+              <Link href={`/services/${slug}`} className="text-link">
+                {t('moreLabel')}
+                <Arrow />
+              </Link>
+            </div>
+          </div>
+          <div>
+            <span className="kicker">{t('scopeLabel')}</span>
+            <ul className="lines" style={{ marginTop: 10 }}>
               {(t.raw(`items.${slug}.scope`) as string[]).map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
           </div>
-          <div className="svc-measure">
-            <span className="t-label">{t('measureLabel')}</span>
+          <div>
+            <span className="kicker">{t('measureLabel')}</span>
             <p>{t(`items.${slug}.measure`)}</p>
           </div>
         </article>
@@ -55,25 +60,26 @@ export default async function ServicesPage({ params }: Props) {
 
   return (
     <>
-      <section className="page-hero wrap">
-        <div className="grid">
-          <h1 className="t-title">{t('title')}</h1>
-          <p className="t-lead">{t('lede')}</p>
-        </div>
+      <section className="page-hero">
+        <Mesh />
+        <h1 className="h1">{t('title')}</h1>
+        <p className="lead">{t('lede')}</p>
       </section>
 
       {group(FRONT, t('frontLabel'), t('frontSub'), false)}
       {group(BACK, t('backLabel'), t('backSub'), true)}
 
-      <section className="sector section wrap">
-        <div className="grid">
-          <p className="t-label">{t('industries.label')}</p>
-          <div className="sector-body">
-            <h2 className="t-h2">{t('industries.title')}</h2>
-            <p className="t-lead">{t('industries.text')}</p>
+      <section className="section">
+        <div className="head" style={{ marginBottom: 0 }}>
+          <div>
+            <span className="kicker">{t('industries.label')}</span>
+            <h2 className="h2">{t('industries.title')}</h2>
           </div>
+          <p className="lead">{t('industries.text')}</p>
         </div>
       </section>
+
+      <Cta />
     </>
   );
 }

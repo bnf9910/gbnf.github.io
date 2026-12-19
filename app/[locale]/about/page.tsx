@@ -1,20 +1,20 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Cta } from '@/components/site/Cta';
+import { Mesh } from '@/components/site/Mesh';
 import { SITE } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
+import garden from '@/public/media/studio-garden.jpg';
+import terrace from '@/public/media/studio-terrace.jpg';
+import wall from '@/public/media/studio-wall.jpg';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-  return buildMetadata({
-    title: t('nav.about'),
-    description: t('about.lede'),
-    locale,
-    path: '/about',
-  });
+  return buildMetadata({ title: t('nav.about'), description: t('about.lede'), locale, path: '/about' });
 }
 
 export default async function AboutPage({ params }: Props) {
@@ -25,44 +25,58 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
-      <section className="page-hero wrap">
-        <div className="grid">
-          <h1 className="t-title">{t('about.title')}</h1>
-          <p className="t-lead">{t('about.lede')}</p>
+      <section className="page-hero">
+        <Mesh />
+        <h1 className="h1">{t('about.title')}</h1>
+        <p className="lead">{t('about.lede')}</p>
+      </section>
+
+      <section className="section">
+        <div className="photos">
+          <figure className="photo a">
+            <Image src={workspace} alt={t('home.studio.alt.workspace')} sizes="(max-width: 980px) 100vw, 58vw" placeholder="blur" priority />
+          </figure>
+          <figure className="photo b">
+            <Image src={garden} alt={t('home.studio.alt.garden')} sizes="(max-width: 980px) 100vw, 42vw" placeholder="blur" />
+          </figure>
         </div>
       </section>
 
-      <figure className="ph" style={{ aspectRatio: '16 / 8' }}>
-        <Image src={workspace} alt={t('home.studio.alt.workspace')} sizes="100vw" placeholder="blur" priority />
-      </figure>
+      <section className="section tint">
+        <div className="head" style={{ marginBottom: 0 }}>
+          <div>
+            <span className="kicker">{t('about.nameLabel')}</span>
+            <h2 className="h1">{t('about.nameTitle')}</h2>
+          </div>
+          <p className="note">{t('about.nameText')}</p>
+        </div>
+      </section>
 
-      <section className="name section wrap">
-        <div className="grid">
-          <p className="t-label">{t('about.nameLabel')}</p>
-          <div className="name-body">
-            <h2 className="t-title">{t('about.nameTitle')}</h2>
-            <p className="t-lead">{t('about.nameText')}</p>
+      <section className="section dark">
+        <div className="head">
+          <div>
+            <span className="kicker">{t('about.principlesLabel')}</span>
+            <h2 className="h2">{t('about.principlesTitle')}</h2>
           </div>
         </div>
-      </section>
-
-      <section className="section wrap on-ink">
-        <div className="grid">
-          <h2 className="prin-head t-label">{t('about.principlesLabel')}</h2>
-          {principles.map((p) => (
-            <div key={p.title} className="prin">
-              <h3 className="t-h2">{p.title}</h3>
+        <div className="cards c2">
+          {principles.map((p, i) => (
+            <div key={p.title} className="card">
+              <span className="num">{i + 1}</span>
+              <h3 className="h3">{p.title}</h3>
               <p>{p.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="places section wrap">
-        <div className="grid">
-          <h2 className="t-label">{t('about.placesLabel')}</h2>
-          <div className="place">
-            <h3 className="t-h3">{t('about.seoul')}</h3>
+      <section className="section">
+        <div className="head">
+          <div>
+            <span className="kicker">{t('about.placesLabel')}</span>
+            <h2 className="h2">{t('about.seoul')}</h2>
+          </div>
+          <div className="lead">
             <p>{t('contact.address')}</p>
             <p>
               <a href={SITE.phoneHref}>{SITE.phone}</a>
@@ -71,12 +85,18 @@ export default async function AboutPage({ params }: Props) {
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
           </div>
-          <div className="place">
-            <h3 className="t-h3">{t('about.la')}</h3>
-            <p className="muted">{t('about.laStatus')}</p>
-          </div>
+        </div>
+        <div className="photos">
+          <figure className="photo c">
+            <Image src={terrace} alt={t('home.studio.alt.terrace')} sizes="(max-width: 980px) 50vw, 33vw" placeholder="blur" />
+          </figure>
+          <figure className="photo d">
+            <Image src={wall} alt={t('home.studio.alt.wall')} sizes="(max-width: 980px) 100vw, 66vw" placeholder="blur" />
+          </figure>
         </div>
       </section>
+
+      <Cta />
     </>
   );
 }

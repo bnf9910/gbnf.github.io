@@ -5,22 +5,16 @@
   },
   "nav": {
     "services": "Services",
+    "platform": "Platform",
     "method": "Data Science",
     "about": "Studio",
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close",
-    "home": "B&F home",
-    "platform": "Platform"
+    "home": "B&F home"
   },
   "home": {
     "hero": {
-      "noise": [
-        "Views",
-        "Likes",
-        "Clicks",
-        "Reach"
-      ],
       "line1": "AI assists.",
       "line2": "Data decides.",
       "lede": "B&F is a marketing and technology company from Seoul. We run the campaigns people see and build the systems that measure them.",
@@ -38,6 +32,29 @@
     "back": {
       "word": "Back",
       "sub": "What makes it work."
+    },
+    "process": {
+      "label": "How an engagement runs",
+      "title": "Four steps, in this order.",
+      "lede": "The order matters. A metric chosen after the results are in can make any campaign look like a success.",
+      "steps": [
+        {
+          "title": "Define",
+          "text": "We agree the decision the work has to inform, the metric that will settle it and what it will be compared against. This is written down before any spend."
+        },
+        {
+          "title": "Instrument",
+          "text": "Tracking is set up and tested, and a baseline is recorded, so later numbers have something to be measured against."
+        },
+        {
+          "title": "Run and test",
+          "text": "Campaigns, content and tools go live. Where the question justifies it, a control group or a holdout region is kept."
+        },
+        {
+          "title": "Report and decide",
+          "text": "Results come with their sources, their uncertainty and the level of evidence behind them. Then the budget moves."
+        }
+      ]
     },
     "method": {
       "title": "Data Science",
@@ -58,6 +75,11 @@
       ],
       "link": "Read how we measure"
     },
+    "roots": {
+      "label": "Where we started",
+      "title": "We learned in a market that checks every claim.",
+      "text": "B&F began with clinics and beauty brands in Gangnam. Medical advertising in Korea is regulated by law and, in many channels, reviewed before it runs. Every clinic is compared with the one next door. Working there taught us to be careful with claims and exact with numbers."
+    },
     "studio": {
       "label": "Studio",
       "title": "Under one roof in Gangnam, Seoul.",
@@ -67,20 +89,9 @@
         "workspace": "Desks and pendant lamps in the B&F studio, with daylight through full-height windows",
         "garden": "Indoor garden against a board-formed concrete wall, with green chairs",
         "terrace": "Wooden terrace with white chairs and plants, seen from above",
-        "room": "A quiet room with linen curtains, a paper lantern and a window seat"
+        "room": "A quiet room with linen curtains, a paper lantern and a window seat",
+        "wall": "Board-formed concrete wall with planting along its base"
       }
-    },
-    "roots": {
-      "label": "Where we started",
-      "title": "We learned in a market that checks every claim.",
-      "text": "B&F began with clinics and beauty brands in Gangnam. Medical advertising in Korea is regulated by law and, in many channels, reviewed before it runs. Every clinic is compared with the one next door. Working there taught us to be careful with claims and exact with numbers.",
-      "alt": "Board-formed concrete wall with planting along its base"
-    },
-    "ventures": {
-      "label": "Ventures",
-      "title": "We also build brands of our own.",
-      "text": "In Los Angeles we are preparing our own brands. The first is a flower shop. They will run on the same tools we build for clients.",
-      "status": "Los Angeles · in development"
     },
     "cta": {
       "title": "Start a project",
@@ -96,9 +107,12 @@
     "backSub": "What makes it work.",
     "scopeLabel": "Scope",
     "measureLabel": "Measured by",
+    "approachLabel": "Approach",
+    "noteLabel": "Method note",
     "allLabel": "All services",
     "nextLabel": "Next",
     "ctaLabel": "Ask about this service",
+    "moreLabel": "Details",
     "items": {
       "campaigns": {
         "name": "Campaigns & Performance",
@@ -110,7 +124,30 @@
           "Budget pacing and weekly optimisation",
           "Reporting with the source of every figure"
         ],
-        "measure": "Cost per qualified lead and revenue that can be traced to the campaign. Where a holdout group is possible, incremental lift."
+        "measure": "Cost per qualified lead and revenue that can be traced to the campaign. Where a holdout group is possible, incremental lift.",
+        "approach": [
+          {
+            "title": "Baseline",
+            "text": "Before anything changes we record cost per lead and conversion rate by channel, so later results have something to be compared with."
+          },
+          {
+            "title": "Allocation",
+            "text": "Budget moves toward the channel with the highest marginal return. Returns fall as spend rises, so this is rarely the channel with the best average."
+          },
+          {
+            "title": "Testing",
+            "text": "Creative and audiences are tested against a control, with the sample size fixed before the test starts."
+          },
+          {
+            "title": "Review",
+            "text": "A weekly review separates what the campaign caused from seasonal and market movement."
+          }
+        ],
+        "note": "Average return on ad spend answers what a channel returned overall. Marginal return answers what the next unit of budget will return. Budget decisions need the second, which is why response curves with saturation are estimated rather than assumed.",
+        "noteRefs": [
+          9,
+          15
+        ]
       },
       "content": {
         "name": "Content & Film",
@@ -122,7 +159,27 @@
           "Brand films and interviews",
           "Photo shoots"
         ],
-        "measure": "Performance per asset: how far each piece was watched or read, and the enquiries it led to."
+        "measure": "Performance per asset: how far each piece was watched or read, and the enquiries it led to.",
+        "approach": [
+          {
+            "title": "Brief",
+            "text": "One audience, one message, and the places the piece will run. The brief also names the metric the piece will be judged by."
+          },
+          {
+            "title": "Production",
+            "text": "Writing, design, shooting and editing happen in the studio, so a change in the brief reaches the edit the same day."
+          },
+          {
+            "title": "Checking",
+            "text": "Facts and claims are checked by a person. Copy for regulated sectors is reviewed against advertising rules before it goes out."
+          },
+          {
+            "title": "Measurement",
+            "text": "Each asset is tagged so its results can be read separately from the campaign it ran in."
+          }
+        ],
+        "note": "Results are compared between assets, not between campaigns. A campaign total hides which piece did the work, and averages across unlike pieces can reverse when the data is split by format or audience.",
+        "noteRefs": []
       },
       "experience": {
         "name": "Brand Experience",
@@ -134,7 +191,29 @@
           "On-site photo and video",
           "Post-event report"
         ],
-        "measure": "Attendance against target, coverage earned, and the sales or enquiries that follow in the weeks after."
+        "measure": "Attendance against target, coverage earned, and the sales or enquiries that follow in the weeks after.",
+        "approach": [
+          {
+            "title": "Concept",
+            "text": "What a guest should remember the next day, written in one sentence, before any venue is discussed."
+          },
+          {
+            "title": "Production",
+            "text": "Venue, build, suppliers and schedule are managed against a single run-of-show document."
+          },
+          {
+            "title": "On the day",
+            "text": "One person owns the floor. Photo and video are captured for use after the event."
+          },
+          {
+            "title": "Afterwards",
+            "text": "A report covers attendance, coverage and what happened to sales and enquiries."
+          }
+        ],
+        "note": "Attendance says little about effect. Where possible an event is assessed by difference-in-differences: the change in the event's market is compared with the change in a similar market over the same weeks.",
+        "noteRefs": [
+          12
+        ]
       },
       "data": {
         "name": "Data & Measurement",
@@ -146,7 +225,31 @@
           "A/B tests on pages and creative",
           "Monthly measurement review"
         ],
-        "measure": "Share of revenue with a traceable source, and the number of decisions each month that were made on a tested result."
+        "measure": "Share of revenue with a traceable source, and the number of decisions each month that were made on a tested result.",
+        "approach": [
+          {
+            "title": "Audit",
+            "text": "What is tracked today, what is missing and what is counted twice."
+          },
+          {
+            "title": "Tracking plan",
+            "text": "Each event has a written definition, an owner and a test that confirms it fires correctly."
+          },
+          {
+            "title": "Dashboards",
+            "text": "One definition per metric. A dashboard shows where each number came from."
+          },
+          {
+            "title": "Experiments",
+            "text": "Questions that matter are answered with a controlled test, designed before it runs."
+          }
+        ],
+        "note": "Attribution models describe which ad was seen before a sale. They do not show that the ad caused it. Causal claims rest on a comparison with a group that was not exposed, under the potential-outcomes framework.",
+        "noteRefs": [
+          2,
+          10,
+          11
+        ]
       },
       "automation": {
         "name": "AI & Automation",
@@ -158,7 +261,27 @@
           "Pre-checks for regulated advertising copy",
           "Internal tools built around how your team works"
         ],
-        "measure": "Hours saved per task, measured before and after, and the error rate of the automated step."
+        "measure": "Hours saved per task, measured before and after, and the error rate of the automated step.",
+        "approach": [
+          {
+            "title": "Map",
+            "text": "The workflow is written out step by step and the time each step takes is measured."
+          },
+          {
+            "title": "Build",
+            "text": "Automation is added one step at a time, with a checkpoint where a person reviews the output."
+          },
+          {
+            "title": "Evaluate",
+            "text": "Before going live, each automated step is run on past cases and its error rate is recorded."
+          },
+          {
+            "title": "Monitor",
+            "text": "Error rates are tracked after launch. A step that drifts is switched back to manual."
+          }
+        ],
+        "note": "The output of a language model is treated as a draft. A step is automated only when its measured error rate on past cases is below the rate agreed for that task, and a person remains accountable for what goes out.",
+        "noteRefs": []
       },
       "platforms": {
         "name": "Platforms & SaaS",
@@ -170,7 +293,27 @@
           "Subscription products",
           "Maintenance and iteration"
         ],
-        "measure": "Load speed, conversion rate of the key path, and weekly active use."
+        "measure": "Load speed, conversion rate of the key path, and weekly active use.",
+        "approach": [
+          {
+            "title": "Discovery",
+            "text": "Who uses it, what they need to finish, and what the system must connect to."
+          },
+          {
+            "title": "Prototype",
+            "text": "A working version of the main path, tested with real users before the rest is built."
+          },
+          {
+            "title": "Build",
+            "text": "Short releases. Each one is measured against a performance budget."
+          },
+          {
+            "title": "Operate",
+            "text": "Monitoring, fixes and changes based on how the product is used."
+          }
+        ],
+        "note": "Speed is measured with Core Web Vitals on real visits: Largest Contentful Paint within 2.5 seconds, Interaction to Next Paint within 200 milliseconds and Cumulative Layout Shift below 0.1.",
+        "noteRefs": []
       },
       "infrastructure": {
         "name": "Infrastructure",
@@ -182,226 +325,42 @@
           "Backups and access control",
           "Monitoring"
         ],
-        "measure": "Uptime, recovery time after a failure, and cost per month against the previous setup."
+        "measure": "Uptime, recovery time after a failure, and cost per month against the previous setup.",
+        "approach": [
+          {
+            "title": "Assess",
+            "text": "What runs where, what it costs and what would stop if one part failed."
+          },
+          {
+            "title": "Design",
+            "text": "Capacity, access rules and recovery targets are agreed before any hardware or cloud service is chosen."
+          },
+          {
+            "title": "Migrate",
+            "text": "Systems move in stages, each with a way back."
+          },
+          {
+            "title": "Operate",
+            "text": "Monitoring and scheduled recovery drills. A backup that has not been restored is not counted as a backup."
+          }
+        ],
+        "note": "Recovery is defined by two numbers. The recovery point objective is how much recent data may be lost. The recovery time objective is how long the system may be down. Backups follow the 3-2-1 rule: three copies, on two kinds of media, one of them off site.",
+        "noteRefs": []
       }
     },
     "industries": {
       "label": "Sector",
       "title": "Healthcare & Beauty",
       "text": "Our longest-running practice. Clinics and beauty brands in Seoul: category-platform marketing, advertising copy checked against medical advertising rules, and the path from first enquiry to booked visit."
-    }
-  },
-  "method": {
-    "title": "Data Science",
-    "lede": "Marketing data is easy to produce and hard to trust. We apply the methods of data science to it: experimental design, causal inference and statistical testing. Each standard below comes from published research, listed at the end of this page.",
-    "standardsLabel": "Six standards",
-    "standards": [
-      {
-        "title": "Decide what counts before the campaign starts.",
-        "text": "The metric, the comparison and the time window are written down before any money is spent. Choosing them after the results are in is how almost any campaign can be presented as a success. Researchers call this flexibility in analysis, and it has been shown to produce false positives at high rates.",
-        "refs": [
-          1
-        ],
-        "tag": "Pre-specification"
-      },
-      {
-        "title": "Separate what the ad caused from what would have happened anyway.",
-        "text": "A customer who clicks an ad and then buys might have bought without it. The reliable way to know is a comparison group that did not see the ad. Large field experiments have found that methods without such a group often fail to reproduce the result of a randomised test, and that search ads on a company’s own brand name can show no measurable short-term benefit.",
-        "refs": [
-          2,
-          3
-        ],
-        "tag": "Causal inference · Incrementality"
-      },
-      {
-        "title": "Run experiments properly.",
-        "text": "Random assignment, a sample size worked out in advance, and no stopping early because the numbers look good. Checking a test repeatedly and stopping at the first significant result pushes the false-positive rate well above the level the test was designed for.",
-        "refs": [
-          4,
-          5
-        ],
-        "tag": "Randomised controlled experiments · Statistical power"
-      },
-      {
-        "title": "Report the uncertainty.",
-        "text": "A result is given as a range, with the conditions it was measured under. A p-value does not measure the size or the importance of an effect, and a decision should not rest on whether it crossed a threshold.",
-        "refs": [
-          6
-        ],
-        "tag": "Confidence intervals · Statistical significance"
-      },
-      {
-        "title": "Say so when the data cannot answer.",
-        "text": "The effect of advertising is small next to the ordinary variation in sales. Some questions need more budget or more time than a campaign has. In those cases the accurate report is that the result is inconclusive.",
-        "refs": [
-          7
-        ],
-        "tag": "Signal-to-noise · Minimum detectable effect"
-      },
-      {
-        "title": "Label a model as a model.",
-        "text": "Where people cannot be randomly assigned, the alternatives are geographic experiments and media-mix models. Their output is an estimate that depends on assumptions, and it is presented that way.",
-        "refs": [
-          8,
-          9
-        ],
-        "tag": "Geo experiments · Media mix modelling"
-      }
-    ],
-    "ai": {
-      "label": "AI assists",
-      "title": "What AI does here, and what it does not.",
-      "doesLabel": "AI does",
-      "does": [
-        "First drafts of copy and reports",
-        "Summaries of long material",
-        "Flags for unusual movements in the numbers",
-        "First-pass checks of copy against advertising rules",
-        "Repetitive assembly and formatting"
-      ],
-      "doesNotLabel": "AI does not",
-      "doesNot": [
-        "Choose the metric a campaign is judged by",
-        "Approve anything that goes out",
-        "Report a figure without its source",
-        "Replace the person accountable for the work"
-      ]
     },
-    "refsLabel": "References",
-    "refsNote": "Numbers in brackets refer to this list.",
-    "termsLabel": "Terms",
-    "termsTitle": "The vocabulary we report in.",
-    "terms": [
-      {
-        "term": "Counterfactual",
-        "def": "What would have happened without the ad. It cannot be observed directly, so it is estimated from a comparison group."
-      },
-      {
-        "term": "Incrementality",
-        "def": "The part of a result that the ad caused.",
-        "formula": "incremental result = result with the ad − result without it"
-      },
-      {
-        "term": "Incremental ROAS",
-        "def": "Return measured on caused revenue only, not on every sale an ad platform attributes to itself.",
-        "formula": "iROAS = incremental revenue ÷ ad spend"
-      },
-      {
-        "term": "Statistical power",
-        "def": "The probability that a test detects an effect of a given size when the effect is real. It depends on the sample size, the size of the effect and how much the outcome varies."
-      },
-      {
-        "term": "Minimum detectable effect",
-        "def": "The smallest effect a test can reliably detect with the sample it has. A test that is too small cannot tell a weak campaign from a useless one."
-      },
-      {
-        "term": "Confidence interval",
-        "def": "The range of effect sizes consistent with the data at a stated confidence level, usually 95%."
-      },
-      {
-        "term": "p-value",
-        "def": "The probability of seeing a result at least this extreme if there were no effect at all. It is not the probability that the result is true."
-      }
-    ]
-  },
-  "about": {
-    "title": "A marketing company that builds its own tools.",
-    "lede": "B&F is based in Gangnam, Seoul. We began as a marketing agency for clinics and beauty brands. We now also build the data systems and software behind the work.",
-    "nameLabel": "The name",
-    "nameTitle": "Back & Front.",
-    "nameText": "Most agencies work on the front: the ad, the film, the event. Most engineering firms work on the back: the data, the tools, the servers. Results depend on both, and the handover between the two is where they are usually lost. B&F keeps them in one team.",
-    "principlesLabel": "How we work",
-    "principles": [
-      {
-        "title": "A person signs off.",
-        "text": "AI drafts and checks. A named person reviews everything that ships and answers for it."
-      },
-      {
-        "title": "Numbers come with sources.",
-        "text": "Every figure in a report says where it came from and what it was compared with."
-      },
-      {
-        "title": "One team, front and back.",
-        "text": "The people who make the campaign and the people who measure it plan the work together."
-      },
-      {
-        "title": "We test on ourselves.",
-        "text": "We are preparing our own brands in Los Angeles and will run them on the same tools we build for clients."
-      }
-    ],
-    "placesLabel": "Where we are",
-    "seoul": "Seoul",
-    "la": "Los Angeles",
-    "laStatus": "In preparation"
-  },
-  "contact": {
-    "title": "Start a project.",
-    "lede": "Tell us what you want to grow, or what you need built. We reply by email.",
-    "form": {
-      "name": "Name",
-      "company": "Company",
-      "email": "Email",
-      "phone": "Phone",
-      "optional": "optional",
-      "topic": "What do you need?",
-      "topicPlaceholder": "Choose one",
-      "topics": [
-        "Campaigns & performance",
-        "Content & film",
-        "Brand experience (events, pop-ups)",
-        "Data & measurement",
-        "AI & automation",
-        "Platform or SaaS",
-        "Infrastructure",
-        "Not sure yet"
-      ],
-      "message": "Message",
-      "messagePlaceholder": "What are you working on, and by when?",
-      "submit": "Send",
-      "sending": "Sending…",
-      "note": "We use what you send only to reply to you.",
-      "success": "Thank you. Your message has reached us and we will reply by email.",
-      "errorIntro": "Your message could not be sent from this form.",
-      "errorAction": "Send it by email instead",
-      "errorInvalid": "Please check the highlighted fields and try again.",
-      "errorRate": "Too many messages from this connection. Please try again in an hour."
-    },
-    "directLabel": "Direct",
-    "emailLabel": "Email",
-    "phoneLabel": "Phone",
-    "addressLabel": "Studio",
-    "address": "25, Nonhyeon-ro 160-gil, Gangnam-gu, Seoul, Korea"
-  },
-  "footer": {
-    "statement": "AI assists. Data decides.",
-    "sitemap": "Sitemap",
-    "seoul": "Seoul",
-    "la": "Los Angeles",
-    "laStatus": "In preparation",
-    "address": "25, Nonhyeon-ro 160-gil, Gangnam-gu, Seoul, Korea",
-    "copyright": "© 2026 B&F Inc."
-  },
-  "lab": {
-    "abstract": "Abstract",
-    "figLabel": "Fig. 1",
-    "figCaption": "Illustration, not real data. Outcomes for people who were not shown an ad and for people who were. The gap between the two averages is what the ad caused. Everything below it would have happened anyway.",
-    "axisY": "Outcome",
-    "groupA": "Not shown the ad",
-    "groupB": "Shown the ad",
-    "effect": "caused by the ad",
-    "s1": "Back & Front",
-    "s2": "Services",
-    "s4": "Correspondence",
-    "colService": "Service",
-    "colSide": "Side",
-    "colMeasure": "Measured by",
-    "refs": "References"
+    "approachTitle": "How the work runs."
   },
   "platform": {
     "status": "In development",
     "title": "One screen for what your marketing is doing.",
     "lede": "B&F Platform is the software we are building for our clients. Campaigns, content, spend and results sit in one place, with the source of every figure.",
     "featuresLabel": "What it does",
+    "featuresTitle": "Five things, on one screen.",
     "features": [
       {
         "title": "Live status",
@@ -424,6 +383,46 @@
         "text": "Ask about your numbers and get an answer with the data behind it."
       }
     ],
+    "flowLabel": "How the data moves",
+    "flowTitle": "From source to report, with nothing retyped.",
+    "flow": [
+      {
+        "title": "Sources",
+        "text": "Ad platforms, the website, booking and CRM systems."
+      },
+      {
+        "title": "Warehouse",
+        "text": "Raw records are stored unchanged, with the time they arrived."
+      },
+      {
+        "title": "Metric definitions",
+        "text": "Each metric is defined once, in one place, and versioned."
+      },
+      {
+        "title": "Reports and answers",
+        "text": "Dashboards, reports and answers all read the same definitions."
+      }
+    ],
+    "principlesLabel": "Design principles",
+    "principlesTitle": "What the platform is built to guarantee.",
+    "principles": [
+      {
+        "title": "One definition per metric",
+        "text": "“Lead”, “booking” and “revenue” mean the same thing on every screen and in every report."
+      },
+      {
+        "title": "Traceable figures",
+        "text": "Any number can be followed back to the records it was calculated from."
+      },
+      {
+        "title": "Aggregates, not individuals",
+        "text": "The platform is designed around aggregated figures. It does not need data that identifies a patient or a customer, and access is limited by role."
+      },
+      {
+        "title": "A person approves",
+        "text": "AI drafts reports and answers. Publishing and sending stay with a named person."
+      }
+    ],
     "forLabel": "Who it is for",
     "forText": "Clinics and brands that work with B&F. Access for companies that want the software on its own is planned.",
     "cta": "Ask for a demo",
@@ -432,5 +431,359 @@
     "homeText": "We are building the software our clients log in to: campaigns, spend and results on one screen, with the source of every figure.",
     "homeLink": "About the platform",
     "illustration": "Interface illustration. The product is in development."
+  },
+  "method": {
+    "title": "Data Science",
+    "lede": "Marketing data is easy to produce and hard to trust. We apply the methods of data science to it: experimental design, causal inference and statistical testing. Each statement on this page is tied to published research, listed at the end.",
+    "ladderLabel": "Levels of evidence",
+    "ladderTitle": "Not every number deserves the same weight.",
+    "ladderLede": "A report states which of these levels each of its numbers comes from. The further down the list, the more the number depends on assumptions.",
+    "ladder": [
+      {
+        "title": "Randomised controlled experiment",
+        "text": "People or regions are assigned at random to see the ad or not. A difference in outcome can be attributed to the ad.",
+        "refs": [
+          4,
+          8
+        ]
+      },
+      {
+        "title": "Quasi-experiment",
+        "text": "No random assignment, but a credible comparison: difference-in-differences, synthetic control or an interrupted time series.",
+        "refs": [
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "title": "Statistical model",
+        "text": "Media mix models and other regressions on past data. Useful for planning, and sensitive to what the model assumes.",
+        "refs": [
+          9,
+          15
+        ]
+      },
+      {
+        "title": "Platform-reported attribution",
+        "text": "Last-click reports and ad-platform dashboards. They record which ad came before a sale, not whether the ad caused it.",
+        "refs": [
+          2,
+          3
+        ]
+      }
+    ],
+    "standardsLabel": "Six standards",
+    "standardsTitle": "The rules we report by.",
+    "standards": [
+      {
+        "title": "Decide what counts before the campaign starts.",
+        "tag": "Pre-specification",
+        "refs": [
+          1
+        ],
+        "text": "The metric, the comparison and the time window are written down before any money is spent. Choosing them after the results are in is how almost any campaign can be presented as a success. Researchers call this flexibility in analysis, and it has been shown to produce false positives at high rates."
+      },
+      {
+        "title": "Separate what the ad caused from what would have happened anyway.",
+        "tag": "Causal inference · Incrementality",
+        "refs": [
+          2,
+          3,
+          10
+        ],
+        "text": "A customer who clicks an ad and then buys might have bought without it. The reliable way to know is a comparison group that did not see the ad. Large field experiments have found that methods without such a group often fail to reproduce the result of a randomised test, and that search ads on a company’s own brand name can show no measurable short-term benefit."
+      },
+      {
+        "title": "Run experiments properly.",
+        "tag": "Randomised controlled experiments · Statistical power",
+        "refs": [
+          4,
+          5,
+          16
+        ],
+        "text": "Random assignment, a sample size worked out in advance, and no stopping early because the numbers look good. Checking a test repeatedly and stopping at the first significant result pushes the false-positive rate well above the level the test was designed for."
+      },
+      {
+        "title": "Report the uncertainty.",
+        "tag": "Confidence intervals · Statistical significance",
+        "refs": [
+          6,
+          17
+        ],
+        "text": "A result is given as a range, with the conditions it was measured under. A p-value does not measure the size or the importance of an effect, and a decision should not rest on whether it crossed a threshold. When many metrics are tested at once, the chance of a false finding is controlled across all of them."
+      },
+      {
+        "title": "Say so when the data cannot answer.",
+        "tag": "Signal-to-noise · Minimum detectable effect",
+        "refs": [
+          7
+        ],
+        "text": "The effect of advertising is small next to the ordinary variation in sales. Some questions need more budget or more time than a campaign has. In those cases the accurate report is that the result is inconclusive."
+      },
+      {
+        "title": "Label a model as a model.",
+        "tag": "Geo experiments · Media mix modelling",
+        "refs": [
+          8,
+          9,
+          15
+        ],
+        "text": "Where people cannot be randomly assigned, the alternatives are geographic experiments and media mix models. Their output is an estimate that depends on assumptions, and it is presented that way."
+      }
+    ],
+    "designLabel": "Designing a test",
+    "designTitle": "Six decisions, made before the data arrives.",
+    "designLede": "A test is only as good as its design. These are fixed in writing before it starts.",
+    "design": [
+      {
+        "title": "Hypothesis",
+        "text": "One sentence stating what is expected to change, in which direction, and why."
+      },
+      {
+        "title": "Primary metric",
+        "text": "A single metric decides the test. Secondary metrics are reported, but they do not decide."
+      },
+      {
+        "title": "Effect size and sample",
+        "text": "The smallest effect worth acting on is fixed first. The sample size follows from it, from the variance of the metric and from the chosen power."
+      },
+      {
+        "title": "Unit of randomisation",
+        "text": "Users, sessions, clinics or regions. Units must not influence one another, or the comparison is contaminated."
+      },
+      {
+        "title": "Duration",
+        "text": "At least one full weekly cycle, set before the start. The test is not stopped early on a good day."
+      },
+      {
+        "title": "Analysis plan",
+        "text": "The comparison, the statistical test and the decision rule are recorded before the data is seen."
+      }
+    ],
+    "formulaLabel": "Sample size, rule of thumb",
+    "formula": "n ≈ 16 · σ² / δ²",
+    "formulaNote": "Observations needed in each group for 80% power at a 5% significance level. σ² is the variance of the metric and δ is the minimum detectable effect. Halving the effect to be detected needs four times the sample.",
+    "formulaRefs": [
+      4
+    ],
+    "methodsLabel": "Methods",
+    "methodsTitle": "The methods we draw on, and what each one assumes.",
+    "methodsCols": {
+      "method": "Method",
+      "use": "Used when",
+      "assumes": "It assumes"
+    },
+    "methods": [
+      {
+        "name": "Randomised controlled experiment",
+        "use": "Individual users or sessions can be assigned at random.",
+        "assumes": "Assignment is random, and units do not affect one another.",
+        "refs": [
+          4,
+          5
+        ]
+      },
+      {
+        "name": "Geo experiment",
+        "use": "Advertising can only be switched on or off by region.",
+        "assumes": "Regions were comparable before the test, and there are enough of them to average out local shocks.",
+        "refs": [
+          8
+        ]
+      },
+      {
+        "name": "Difference-in-differences",
+        "use": "A change reaches one group and not another, without randomisation.",
+        "assumes": "Both groups would have followed parallel trends without the change.",
+        "refs": [
+          12
+        ]
+      },
+      {
+        "name": "Synthetic control",
+        "use": "One market is treated and no single other market is a good comparison.",
+        "assumes": "A weighted mix of untreated markets can reproduce the treated market’s past.",
+        "refs": [
+          13
+        ]
+      },
+      {
+        "name": "Bayesian structural time series",
+        "use": "A campaign starts on a known date and untreated control series exist.",
+        "assumes": "The relationship between the outcome and the control series stays stable after the start.",
+        "refs": [
+          14
+        ]
+      },
+      {
+        "name": "Media mix modelling",
+        "use": "Budget is planned across channels over long periods.",
+        "assumes": "Past spend varied enough to learn from, and carryover and saturation are modelled correctly.",
+        "refs": [
+          9,
+          15
+        ]
+      },
+      {
+        "name": "Variance reduction (CUPED)",
+        "use": "An experiment needs to be more sensitive without more traffic.",
+        "assumes": "Data from before the experiment exists and correlates with the outcome.",
+        "refs": [
+          16
+        ]
+      },
+      {
+        "name": "False discovery rate control",
+        "use": "Many metrics or variants are tested at once.",
+        "assumes": "The tests are independent or positively dependent.",
+        "refs": [
+          17
+        ]
+      }
+    ],
+    "termsLabel": "Terms",
+    "termsTitle": "The vocabulary we report in.",
+    "terms": [
+      {
+        "term": "Counterfactual",
+        "def": "What would have happened without the ad. It cannot be observed directly, so it is estimated from a comparison group."
+      },
+      {
+        "term": "Incrementality",
+        "def": "The part of a result that the ad caused.",
+        "formula": "incremental result = result with the ad − result without it"
+      },
+      {
+        "term": "Incremental ROAS",
+        "def": "Return measured on caused revenue only, not on every sale an ad platform attributes to itself.",
+        "formula": "iROAS = incremental revenue ÷ ad spend"
+      },
+      {
+        "term": "Marginal return",
+        "def": "The return on the next unit of budget, as opposed to the average return on all of it. It falls as spend rises."
+      },
+      {
+        "term": "Statistical power",
+        "def": "The probability that a test detects an effect of a given size when the effect is real. It depends on the sample size, the size of the effect and how much the outcome varies."
+      },
+      {
+        "term": "Minimum detectable effect",
+        "def": "The smallest effect a test can reliably detect with the sample it has. A test that is too small cannot tell a weak campaign from a useless one."
+      },
+      {
+        "term": "Confidence interval",
+        "def": "The range of effect sizes consistent with the data at a stated confidence level, usually 95%."
+      },
+      {
+        "term": "p-value",
+        "def": "The probability of seeing a result at least this extreme if there were no effect at all. It is not the probability that the result is true."
+      },
+      {
+        "term": "Goodhart’s law",
+        "def": "When a measure becomes a target, it ceases to be a good measure. It is the reason we avoid metrics that are easy to move without moving the business.",
+        "refs": [
+          18
+        ]
+      }
+    ],
+    "ai": {
+      "label": "AI assists",
+      "title": "What AI does here, and what it does not.",
+      "doesLabel": "AI does",
+      "does": [
+        "First drafts of copy and reports",
+        "Summaries of long material",
+        "Flags for unusual movements in the numbers",
+        "First-pass checks of copy against advertising rules",
+        "Repetitive assembly and formatting"
+      ],
+      "doesNotLabel": "AI does not",
+      "doesNot": [
+        "Choose the metric a campaign is judged by",
+        "Approve anything that goes out",
+        "Report a figure without its source",
+        "Replace the person accountable for the work"
+      ]
+    },
+    "refsLabel": "References",
+    "refsNote": "Numbers in brackets refer to this list."
+  },
+  "about": {
+    "title": "A marketing company that builds its own tools.",
+    "lede": "B&F is based in Gangnam, Seoul. We began as a marketing agency for clinics and beauty brands. We now also build the data systems and software behind the work.",
+    "nameLabel": "The name",
+    "nameTitle": "Back & Front.",
+    "nameText": "Most agencies work on the front: the ad, the film, the event. Most engineering firms work on the back: the data, the tools, the servers. Results depend on both, and the handover between the two is where they are usually lost. B&F keeps them in one team.",
+    "principlesLabel": "How we work",
+    "principlesTitle": "Four rules we hold ourselves to.",
+    "principles": [
+      {
+        "title": "A person signs off.",
+        "text": "AI drafts and checks. A named person reviews everything that ships and answers for it."
+      },
+      {
+        "title": "Numbers come with sources.",
+        "text": "Every figure in a report says where it came from and what it was compared with."
+      },
+      {
+        "title": "One team, front and back.",
+        "text": "The people who make the campaign and the people who measure it plan the work together."
+      },
+      {
+        "title": "The metric is not the goal.",
+        "text": "A measure that becomes a target stops being a good measure. We choose metrics that are hard to move without moving the business, and we report the ones that went the wrong way."
+      }
+    ],
+    "studioLabel": "The studio",
+    "placesLabel": "Where we are",
+    "seoul": "Seoul"
+  },
+  "contact": {
+    "title": "Start a project.",
+    "lede": "Tell us what you want to grow, or what you need built. We reply by email.",
+    "form": {
+      "name": "Name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "optional": "optional",
+      "topic": "What do you need?",
+      "topicPlaceholder": "Choose one",
+      "topics": [
+        "Campaigns & performance",
+        "Content & film",
+        "Brand experience (events, pop-ups)",
+        "Data & measurement",
+        "AI & automation",
+        "Platform or SaaS",
+        "Infrastructure",
+        "B&F Platform demo",
+        "Not sure yet"
+      ],
+      "message": "Message",
+      "messagePlaceholder": "What are you working on, and by when?",
+      "submit": "Send",
+      "sending": "Sending…",
+      "note": "We use what you send only to reply to you.",
+      "success": "Thank you. Your message has reached us and we will reply by email.",
+      "errorIntro": "Your message could not be sent from this form.",
+      "errorAction": "Send it by email instead",
+      "errorInvalid": "Please check the highlighted fields and try again.",
+      "errorRate": "Too many messages from this connection. Please try again in an hour."
+    },
+    "directLabel": "Direct",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "addressLabel": "Studio",
+    "address": "25, Nonhyeon-ro 160-gil, Gangnam-gu, Seoul, Korea"
+  },
+  "footer": {
+    "statement": "AI assists. Data decides.",
+    "sitemap": "Sitemap",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "address": "25, Nonhyeon-ro 160-gil, Gangnam-gu, Seoul, Korea",
+    "copyright": "© 2026 B&F Inc."
   }
 }
