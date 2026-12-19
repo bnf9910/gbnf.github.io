@@ -27,6 +27,36 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['framer-motion', 'gsap'],
   },
+  async redirects() {
+    // Languages and service pages from the previous site point to their new homes.
+    const oldLocales = 'ja|zh-CN|zh-TW|mn|fil|th|vi';
+    const oldServices = {
+      branding: '/campaigns',
+      performance: '/campaigns',
+      social: '/campaigns',
+      pr: '/experience',
+      martech: '/automation',
+      global: '',
+      mso: '',
+    };
+
+    const rules = [
+      { source: `/:locale(${oldLocales})`, destination: '/', permanent: false },
+      { source: `/:locale(${oldLocales})/:path*`, destination: '/:path*', permanent: false },
+    ];
+    for (const prefix of ['', '/ko']) {
+      rules.push({ source: `${prefix}/work`, destination: prefix || '/', permanent: false });
+      rules.push({ source: `${prefix}/work/:slug`, destination: prefix || '/', permanent: false });
+      for (const [from, to] of Object.entries(oldServices)) {
+        rules.push({
+          source: `${prefix}/services/${from}`,
+          destination: `${prefix}/services${to}`,
+          permanent: false,
+        });
+      }
+    }
+    return rules;
+  },
   async headers() {
     return [
       {

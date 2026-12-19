@@ -1,90 +1,84 @@
-import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
-import { CTABanner } from '@/components/sections/HomeSections';
-import { SERVICE_DATA, SERVICE_SLUGS, type ServiceSlug } from '@/lib/service-data';
+import { Link } from '@/i18n/routing';
+import { Arrow } from '@/components/site/Arrow';
+import { SERVICE_SLUGS, groupOf, isServiceSlug } from '@/lib/site';
+import { buildMetadata } from '@/lib/seo';
+
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SERVICE_SLUGS.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params;
-  const t = await getTranslations({ locale, namespace: `services.items.${slug}` });
-  return { title: `${t('titleMain')}${t('titleEm')} — Services — BnF` };
+  if (!isServiceSlug(slug)) return {};
+  const t = await getTranslations({ locale, namespace: 'services.items' });
+  return buildMetadata({
+    title: t(`${slug}.name`),
+    description: t(`${slug}.summary`),
+    locale,
+    path: `/services/${slug}`,
+  });
 }
 
-function DetailContent({ slug }: { slug: ServiceSlug }) {
-  const data = SERVICE_DATA[slug];
-  const t = useTranslations();
-  const tSvc = useTranslations(`services.items.${slug}`);
-  const tCommon = useTranslations('common');
+export default async function ServiceDetailPage({ params }: Props) {
+  const { locale, slug } = await params;
+  if (!isServiceSlug(slug)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'services' });
+
+  const group = groupOf(slug);
+  const next = SERVICE_SLUGS[(SERVICE_SLUGS.indexOf(slug) + 1) % SERVICE_SLUGS.length];
 
   return (
     <>
-      {/* Detail Hero */}
-      <section style={{ padding: '160px 48px 80px', borderBottom: '1px solid var(--line)', background: 'var(--white)' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'end' }}>
-          <div>
-            <nav style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--gray-500)', marginBottom: 32, display: 'flex', alignItems: 'center', gap: 14 }}>
-              <Link href="/" style={{ color: 'var(--gray-500)' }}>{tCommon('home')}</Link>
-              <span style={{ color: 'var(--gray-400)' }}>/</span>
-              <Link href="/services" style={{ color: 'var(--gray-500)' }}>SERVICES</Link>
-              <span style={{ color: 'var(--gray-400)' }}>/</span>
-              <span>{tSvc('cat').toUpperCase()}</span>
-            </nav>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 13, fontWeight: 500, letterSpacing: '.18em', color: 'var(--gray-500)', marginBottom: 24, display: 'flex', alignItems: 'center', gap: 14 }}>
-              <span style={{ width: 24, height: 1, background: 'var(--gray-400)', display: 'block' }} />
-              <span>{data.num}</span>
-              <span style={{ color: 'var(--ink)' }}>{tSvc('cat')}</span>
-            </div>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(48px, 6vw, 88px)', fontWeight: 600, lineHeight: 1.05, letterSpacing: '-0.03em', color: 'var(--ink)', marginBottom: 28 }}>
-              {tSvc('titleMain')}<em style={{ fontStyle: 'normal', fontWeight: 700 }}>{tSvc('titleEm')}</em>
-            </h1>
-            <p style={{ fontSize: 19, lineHeight: 1.6, color: 'var(--gray-700)', maxWidth: 540 }}>{tSvc('desc')}</p>
-          </div>
-          <div style={{ aspectRatio: '4/5', backgroundImage: `url(${data.heroImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+      <section className="page-hero wrap">
+        <div className="grid">
+          <p className="t-label">
+            {group === 'front' ? t('frontLabel') : t('backLabel')} ·{' '}
+            {group === 'front' ? t('frontSub') : t('backSub')}
+          </p>
+          <h1 className="t-title">{t(`items.${slug}.name`)}</h1>
+          <p className="t-lead">{t(`items.${slug}.summary`)}</p>
         </div>
       </section>
 
-      {/* Other Services Nav */}
-      <section style={{ padding: '120px 48px', background: 'var(--white)', borderTop: '1px solid var(--line)' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.025em', color: 'var(--ink)', marginBottom: 48 }}>
-            <em style={{ fontStyle: 'normal', fontWeight: 700 }}>Other</em> services.
-          </h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: 'var(--line)', border: '1px solid var(--line)' }}>
-            {SERVICE_SLUGS.filter((s) => s !== slug).map((s, i) => (
-              <Link key={s} href={`/services/${s}` as any} style={{ background: 'var(--white)', padding: '24px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.16em', color: 'var(--gray-500)', fontWeight: 500 }}>{SERVICE_DATA[s].num}</div>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, color: 'var(--ink)' }}>
-                  {t(`services.items.${s}.titleMain` as any)}{t(`services.items.${s}.titleEm` as any)}
-                </div>
-              </Link>
-            ))}
-            <Link href="/services" style={{ background: 'var(--white)', padding: '24px 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '.16em', color: 'var(--gray-500)', fontWeight: 500 }}>→</div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, color: 'var(--ink)' }}>{t('services.viewAll')}</div>
+      <section className="section wrap rule">
+        <div className="grid">
+          <div className="detail-scope">
+            <span className="t-label">{t('scopeLabel')}</span>
+            <ul>
+              {(t.raw(`items.${slug}.scope`) as string[]).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="detail-measure">
+            <span className="t-label">{t('measureLabel')}</span>
+            <p className="t-lead">{t(`items.${slug}.measure`)}</p>
+            <Link href="/contact" className="btn btn-ink">
+              {t('ctaLabel')}
+              <Arrow />
             </Link>
           </div>
         </div>
       </section>
-    </>
-  );
-}
 
-export default async function ServiceDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
-  const { locale, slug } = await params;
-  setRequestLocale(locale);
-  if (!SERVICE_SLUGS.includes(slug as ServiceSlug)) notFound();
-
-  return (
-    <>
-      <RevealOnScroll />
-      <DetailContent slug={slug as ServiceSlug} />
-      <CTABanner />
+      <nav className="pager wrap">
+        <Link href="/services" className="t-lead">
+          {t('allLabel')}
+        </Link>
+        <Link href={`/services/${next}`} className="next">
+          <span className="t-label">{t('nextLabel')}</span>
+          <span className="t-h2" style={{ display: 'block' }}>
+            {t(`items.${next}.name`)}
+          </span>
+        </Link>
+      </nav>
     </>
   );
 }

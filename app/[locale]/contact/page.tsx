@@ -1,89 +1,60 @@
-import { setRequestLocale, getTranslations } from 'next-intl/server';
-import ContactClient from '@/components/sections/ContactClient';
-import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ContactForm } from '@/components/site/ContactForm';
+import { SITE } from '@/lib/site';
+import { buildMetadata } from '@/lib/seo';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'contact' });
-  return {
-    title: `${t('headlineLine1')} ${t('headlineEm')}${t('headlineTail')} — BnF`,
-    description: t('lede'),
-  };
+  const t = await getTranslations({ locale });
+  return buildMetadata({
+    title: t('nav.contact'),
+    description: t('contact.lede'),
+    locale,
+    path: '/contact',
+  });
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-
   const t = await getTranslations({ locale, namespace: 'contact' });
-  const tCommon = await getTranslations({ locale, namespace: 'common' });
-
-  // Flat keys directly from JSON
-  const messages = {
-    locale,
-    headlineLine1: t('headlineLine1'),
-    headlineEm: t('headlineEm'),
-    headlineTail: t('headlineTail'),
-    lede: t('lede'),
-    home: tCommon('home'),
-
-    infoHeadingMain: t('infoHeadingMain'),
-    infoHeadingEm: t('infoHeadingEm'),
-    infoSub: t('infoSub'),
-
-    label: {
-      company: t('labels.company'),
-      name: t('labels.name'),
-      position: t('labels.position'),
-      phone: t('labels.phone'),
-      email: t('labels.email'),
-      type: t('labels.type'),
-      budget: t('labels.budget'),
-      message: t('labels.message'),
-      emailL: t('labels.email_label'),
-      phoneL: t('labels.phone_label'),
-      locationL: t('labels.location_label'),
-      hoursL: t('labels.hours_label'),
-      careersL: t('labels.careers_label'),
-      addressL: t('labels.address_label'),
-      transitL: t('labels.transit_label'),
-      parkingL: t('labels.parking_label'),
-    },
-    placeholder: {
-      company: t('placeholders.company'),
-      name: t('placeholders.name'),
-      position: t('placeholders.position'),
-      phone: t('placeholders.phone'),
-      email: t('placeholders.email'),
-      select: t('placeholders.select'),
-      message: t('placeholders.message'),
-    },
-    typeOptions: t.raw('typeOptions') as string[],
-    budgetOptions: t.raw('budgetOptions') as string[],
-    submit: t('submit'),
-    submitNote: t('submitNote'),
-    successMessage: t('successMessage'),
-
-    hoursValue: t('hoursValue'),
-    addressValue: t('addressValue'),
-    transitValue: t('transitValue'),
-    parkingValue: t('parkingValue'),
-
-    studioHeading: t('studioHeading'),
-    studioHeadingEm: t('studioHeadingEm'),
-    studioDesc: t('studioDesc'),
-
-    faqLabel: t('faqLabel'),
-    faqHeading: t('faqHeading'),
-    faqHeadingEm: t('faqHeadingEm'),
-    faqSub: t('faqSub'),
-    faq: t.raw('faq') as Array<{ q: string; a: string }>,
-  };
 
   return (
     <>
-      <ContactClient m={messages} />
-      <RevealOnScroll />
+      <section className="page-hero wrap">
+        <div className="grid">
+          <h1 className="t-title">{t('title')}</h1>
+          <p className="t-lead">{t('lede')}</p>
+        </div>
+      </section>
+
+      <section className="section wrap rule">
+        <div className="grid">
+          <div className="contact-info">
+            <dl>
+              <div>
+                <dt>{t('emailLabel')}</dt>
+                <dd>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('phoneLabel')}</dt>
+                <dd>
+                  <a href={SITE.phoneHref}>{SITE.phone}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>{t('addressLabel')}</dt>
+                <dd>{t('address')}</dd>
+              </div>
+            </dl>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
     </>
   );
 }
