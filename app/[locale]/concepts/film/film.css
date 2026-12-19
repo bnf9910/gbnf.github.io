@@ -1,0 +1,308 @@
+/* Design B · Film — cinematic, serif, video-led. */
+.film {
+  --cream: #f3eee4;
+  --ink: #171412;
+  --soft: #7b7268;
+  --serif: var(--font-bodoni), 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 16px;
+}
+.film em {
+  font-style: italic;
+}
+
+/* Hero */
+.film-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  background: #0f0d0c;
+  overflow: hidden;
+  isolation: isolate;
+}
+.film-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 55%, rgba(15, 13, 12, 0.56) 0%, rgba(15, 13, 12, 0.76) 100%);
+}
+.film-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 26px clamp(20px, 4vw, 56px);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.film-bar nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.film-bar nav.right {
+  justify-content: flex-end;
+}
+.film-bar a:hover {
+  opacity: 0.7;
+}
+.film-logo {
+  font-family: var(--serif);
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+.film-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px clamp(20px, 4vw, 56px);
+}
+.film-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(52px, 9.4vw, 164px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+.film-title span,
+.film-title em {
+  display: block;
+}
+.film-lede {
+  max-width: 34em;
+  margin-top: clamp(24px, 3vw, 44px);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+.film-link {
+  margin-top: clamp(24px, 2.6vw, 40px);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+.film-link:hover {
+  opacity: 0.65;
+}
+.film-link.dark {
+  display: inline-block;
+}
+.film-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 4vw, 56px) 76px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Statement */
+.film-statement {
+  padding: clamp(88px, 13vw, 208px) clamp(20px, 4vw, 56px);
+  display: flex;
+  justify-content: center;
+}
+.film-statement p {
+  max-width: 21em;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(25px, 3.2vw, 50px);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+}
+
+/* Plates */
+.film-plates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.4vw, 24px);
+  padding-inline: clamp(12px, 1.4vw, 24px);
+}
+.plate {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+}
+.plate img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(15, 13, 12, 0.25) 0%, rgba(15, 13, 12, 0.78) 100%);
+}
+.plate-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 3.4vw, 56px);
+}
+.plate h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(64px, 9vw, 150px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.plate p {
+  margin-top: 14px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.plate ul {
+  margin-top: clamp(20px, 2.4vw, 36px);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.plate li a {
+  display: block;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.7vw, 26px);
+  transition: padding-left 0.25s ease;
+}
+.plate li a:hover {
+  padding-left: 10px;
+}
+
+/* Method */
+.film-method {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(32px, 7vw, 120px);
+  padding: clamp(88px, 12vw, 192px) clamp(20px, 4vw, 56px);
+}
+.film-method h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 6.2vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.film-method-head p {
+  margin: clamp(20px, 2.4vw, 36px) 0 clamp(24px, 2.6vw, 40px);
+  max-width: 26em;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.film-method ol {
+  border-top: 1px solid rgba(23, 20, 18, 0.25);
+}
+.film-method li {
+  display: grid;
+  grid-template-columns: 3.2em 1fr;
+  padding: clamp(20px, 2.2vw, 34px) 0;
+  border-bottom: 1px solid rgba(23, 20, 18, 0.25);
+}
+.film-method li > span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--soft);
+}
+.film-method h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.2;
+}
+.film-method li p {
+  margin-top: 8px;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+/* Contact */
+.film-cta {
+  background: var(--ink);
+  color: var(--cream);
+  text-align: center;
+  padding: clamp(88px, 12vw, 184px) clamp(20px, 4vw, 56px) 90px;
+}
+.film-cta > p {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 228, 0.65);
+}
+.film-cta h2 {
+  margin: clamp(18px, 2vw, 30px) 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(52px, 10vw, 176px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+.film-cta h2 a:hover {
+  opacity: 0.7;
+}
+.film-cta > a {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 30px);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+.film-base {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(64px, 8vw, 128px);
+  font-size: 12px;
+  color: rgba(243, 238, 228, 0.55);
+}
+
+html:lang(ko) .film-title,
+html:lang(ko) .plate h2,
+html:lang(ko) .film-method h2,
+html:lang(ko) .film-cta h2 {
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+html:lang(ko) .film-title {
+  font-size: clamp(36px, 6.6vw, 116px);
+}
+
+@media (max-width: 900px) {
+  .film-bar {
+    grid-template-columns: auto 1fr;
+  }
+  .film-bar nav:first-child {
+    display: none;
+  }
+  .film-plates,
+  .film-method {
+    grid-template-columns: 1fr;
+  }
+  .film-base {
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/_next/', '/admin/'],
+        disallow: ['/api/', '/_next/', '/admin/', '/concepts/', '/ko/concepts/'],
       },
       // AI 크롤러 명시적 허용 (GEO 최적화)
       { userAgent: 'GPTBot', allow: '/' },

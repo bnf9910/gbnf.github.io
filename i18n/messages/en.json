@@ -339,5 +339,21 @@
     "laStatus": "In preparation",
     "address": "25, Nonhyeon-ro 160-gil, Gangnam-gu, Seoul, Korea",
     "copyright": "© 2026 B&F Inc."
+  },
+  "lab": {
+    "abstract": "Abstract",
+    "figLabel": "Fig. 1",
+    "figCaption": "Illustration, not real data. Outcomes for people who were not shown an ad and for people who were. The gap between the two averages is what the ad caused. Everything below it would have happened anyway.",
+    "axisY": "Outcome",
+    "groupA": "Not shown the ad",
+    "groupB": "Shown the ad",
+    "effect": "caused by the ad",
+    "s1": "Back & Front",
+    "s2": "Services",
+    "s4": "Correspondence",
+    "colService": "Service",
+    "colSide": "Side",
+    "colMeasure": "Measured by",
+    "refs": "References"
   }
 }
