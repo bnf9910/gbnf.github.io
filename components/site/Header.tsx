@@ -7,7 +7,7 @@ import { Link, usePathname } from '@/i18n/routing';
 export function Header() {
   const t = useTranslations('nav');
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const isHome = pathname === '/' || pathname === '/concepts/signal';
 
   // On the home page the header sits on the dark hero until it is scrolled past.
   const [solid, setSolid] = useState(!isHome);

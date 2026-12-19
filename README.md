@@ -28,9 +28,9 @@ supabase/leads.sql            # 문의 저장 테이블 (선택)
 
 ## 디자인 시안 (임시)
 
-`/concepts/film`, `/concepts/lab`, `/concepts/poster`, `/concepts/system`, `/concepts/studio`,
-`/concepts/field` 는 홈 디자인을 비교하기 위한 미리보기 페이지입니다. 검색엔진에 노출되지 않으며,
-시안이 정해지면 `app/[locale]/concepts` 와 `components/concepts` 를 지웁니다.
+`/concepts` 는 홈 디자인 시안 7종을 골라 볼 수 있는 목록이고, `/concepts/signal` ~ `/concepts/field` 가
+각 시안입니다. 검색엔진에 노출되지 않으며, 시안이 정해지면 `app/[locale]/concepts`,
+`components/concepts`, `lib/concepts.ts`, `public/concepts` 를 지웁니다.
 
 ## 실행
 
