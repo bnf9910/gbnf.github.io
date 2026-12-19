@@ -6,9 +6,6 @@ import { SITE } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
 import garden from '@/public/media/studio-garden.jpg';
-import terrace from '@/public/media/studio-terrace.jpg';
-import room from '@/public/media/studio-room.jpg';
-import wall from '@/public/media/studio-wall.jpg';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -71,7 +68,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="section">
-        <div className="head">
+        <div className="head" style={{ marginBottom: 0 }}>
           <div>
             <span className="kicker">{t('about.placesLabel')}</span>
             <h2 className="h2">{t('about.seoul')}</h2>
@@ -86,13 +83,6 @@ export default async function AboutPage({ params }: Props) {
             </p>
           </div>
         </div>
-        <PhotoRow
-          photos={[
-            { src: terrace, alt: t('home.studio.alt.terrace') },
-            { src: wall, alt: t('home.studio.alt.wall') },
-            { src: room, alt: t('home.studio.alt.room') },
-          ]}
-        />
       </section>
 
       <Cta />

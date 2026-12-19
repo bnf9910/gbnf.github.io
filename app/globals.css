@@ -660,6 +660,8 @@ a.card:hover,
 .photo-row {
   display: flex;
   gap: var(--gap);
+  max-width: calc(66vh * var(--sum, 3));
+  margin-inline: auto;
 }
 .photo-row + .photo-row {
   margin-top: var(--gap);
@@ -678,54 +680,6 @@ a.card:hover,
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.slider-track {
-  display: flex;
-  gap: var(--gap);
-  margin-inline: calc(var(--pad) * -1);
-  padding-inline: var(--pad);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--pad);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.slider-track::-webkit-scrollbar {
-  display: none;
-}
-.slide {
-  flex: none;
-  height: clamp(240px, 36vw, 520px);
-  aspect-ratio: var(--r);
-  scroll-snap-align: start;
-}
-.slider-nav {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 18px;
-}
-.slider-nav button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--line);
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
-}
-.slider-nav button:hover:not([disabled]) {
-  background: var(--ink);
-  color: #fff;
-}
-.slider-nav button[disabled] {
-  opacity: 0.35;
-  cursor: default;
-}
-.slider-nav svg {
-  width: 16px;
-  height: 16px;
 }
 .split {
   display: grid;
@@ -1516,14 +1470,10 @@ a.card:hover,
 @media (max-width: 700px) {
   .photo-row {
     flex-wrap: wrap;
+    max-width: none;
   }
   .photo-row .photo {
     flex: 1 1 100%;
-  }
-  .photo-row .photo.is-half {
-    order: 1;
-    flex: 1 1 calc(50% - var(--gap) / 2);
-    aspect-ratio: 3 / 4;
   }
 }
 @media (max-width: 600px) {

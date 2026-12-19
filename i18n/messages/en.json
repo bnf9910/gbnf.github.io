@@ -88,13 +88,8 @@
       "link": "About the studio",
       "alt": {
         "workspace": "Desks and pendant lamps in the B&F studio, with daylight through full-height windows",
-        "garden": "Indoor garden against a board-formed concrete wall, with green chairs",
-        "terrace": "Wooden terrace with white chairs and plants, seen from above",
-        "room": "A quiet room with linen curtains, a paper lantern and a window seat",
-        "wall": "Board-formed concrete wall with planting along its base"
-      },
-      "prev": "Previous photos",
-      "next": "Next photos"
+        "garden": "Indoor garden against a board-formed concrete wall, with green chairs"
+      }
     },
     "cta": {
       "title": "Start a project",

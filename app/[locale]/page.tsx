@@ -4,16 +4,13 @@ import { Arrow } from '@/components/site/Arrow';
 import { ClaimReview } from '@/components/site/ClaimReview';
 import { Cta } from '@/components/site/Cta';
 import { Mesh } from '@/components/site/Mesh';
-import { PhotoSlider } from '@/components/site/PhotoSlider';
+import { PhotoRow } from '@/components/site/PhotoRow';
 import { PlatformMock } from '@/components/site/PlatformMock';
 import { ServiceGlyph } from '@/components/site/ServiceGlyph';
 import { SERVICE_SLUGS, groupOf, type ServiceSlug } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
 import garden from '@/public/media/studio-garden.jpg';
-import wall from '@/public/media/studio-wall.jpg';
-import terrace from '@/public/media/studio-terrace.jpg';
-import room from '@/public/media/studio-room.jpg';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -182,15 +179,10 @@ export default async function HomePage({ params }: Props) {
             </Link>
           </div>
         </div>
-        <PhotoSlider
-          prevLabel={t('home.studio.prev')}
-          nextLabel={t('home.studio.next')}
+        <PhotoRow
           photos={[
             { src: workspace, alt: t('home.studio.alt.workspace') },
             { src: garden, alt: t('home.studio.alt.garden') },
-            { src: wall, alt: t('home.studio.alt.wall') },
-            { src: terrace, alt: t('home.studio.alt.terrace') },
-            { src: room, alt: t('home.studio.alt.room') },
           ]}
         />
       </section>
