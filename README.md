@@ -1,145 +1,71 @@
-# B&F (gbnf.kr) — Multilingual IMC Marketing Website (v9)
+# B&F (gbnf.kr)
 
-의료·뷰티 산업 IMC 마케팅 그룹 **BnF**의 다국어 PR 웹사이트. 9개 언어 지원, Notion CMS 연동, Resend 메일 통합, Vercel 배포 최적화.
+**B&F** 회사 웹사이트. 영어 전용입니다.
+메시지: *AI assists. Data decides.*
 
-## 프로젝트 구조
+## 구조
 
 ```
-gbnf-final/
-├── app/
-│   ├── [locale]/          # 다국어 라우트 (ko 기본 + 8개 언어)
-│   │   ├── page.tsx       # 메인
-│   │   ├── about/         # ABOUT US
-│   │   ├── services/      # SERVICES (인덱스 + 8개 상세 [slug])
-│   │   ├── work/          # WORK (인덱스 + 케이스 [slug])
-│   │   ├── contact/       # CONTACT
-│   │   └── layout.tsx
-│   ├── api/
-│   │   ├── contact/       # POST /api/contact (Resend + Turnstile)
-│   │   └── revalidate/    # POST /api/revalidate (Notion 웹훅)
-│   ├── globals.css
-│   ├── robots.ts
-│   └── sitemap.ts
-├── components/
-│   ├── motion/            # 애니메이션 컴포넌트
-│   ├── sections/          # Hero, Navigation, Footer, ContactClient, WorkClient, HomeSections
-│   └── ui/
-├── emails/                # ContactNotification, ContactAutoReply
-├── i18n/
-│   ├── messages/          # 9개 언어 번역 JSON
-│   ├── routing.ts         # next-intl 라우팅
-│   └── request.ts
-├── lib/
-│   ├── notion.ts          # Notion 클라이언트 + 타입
-│   ├── resend.ts          # Resend lazy init
-│   ├── service-data.ts
-│   └── utils.ts
-├── public/
-│   ├── bnf-logo-dark.png
-│   ├── bnf-logo-light.png
-│   ├── bnf-logo-mark.png
-│   ├── favicon.svg, og-default.svg, llms.txt
-├── middleware.ts
-├── next.config.mjs
-├── tailwind.config.ts
-└── package.json
+app/
+├── [locale]/
+│   ├── page.tsx              # 홈 (히어로 + 서비스 + 진행 순서 + Data Science + 스튜디오)
+│   ├── services/             # 서비스 목록, [slug] 상세 (Front 3개, Back 4개)
+│   ├── platform/             # 고객용 플랫폼 소개 (개발 중)
+│   ├── data-science/         # 근거 수준, 기준 6가지, 테스트 설계, 방법, 용어, 참고 문헌
+│   ├── about/                # 스튜디오 소개
+│   ├── contact/              # 문의 폼
+│   └── layout.tsx
+├── api/contact/route.ts      # 문의 접수 (Resend 메일 + 선택적으로 Supabase 저장)
+├── globals.css               # 전체 스타일
+├── robots.ts, sitemap.ts
+components/site/              # Header, Footer, ContactForm, PlatformMock, ServiceGlyph 등
+i18n/messages/en.json         # 모든 문구
+lib/site.ts                   # 회사 정보, 서비스 목록
+lib/references.ts             # Data Science 페이지 참고 문헌 (번호는 목록 순서)
+public/media/                 # 스튜디오 사진
+supabase/leads.sql            # 문의 저장 테이블 (선택)
 ```
 
-## 빠른 시작
+## 실행
 
 ```bash
-# 1. 의존성 설치
 npm install
+```
 
-# 2. 환경 변수 (.env.local)
+```bash
 cp .env.example .env.local
-# 채울 키:
-#   RESEND_API_KEY        - Resend (트랜잭션 이메일)
-#   RESEND_FROM           - 발송 주소 (info@gbnf.kr 등)
-#   RESEND_TO             - 알림 수신 주소 (info@gbnf.kr)
-#   NOTION_TOKEN          - Notion (선택, 없으면 placeholder 사용)
-#   NOTION_*_DATABASE_ID  - DB ID (가이드 참조)
-#   TURNSTILE_SECRET_KEY  - Cloudflare Turnstile (선택)
-
-# 3. 개발 서버
-npm run dev               # http://localhost:3000
-
-# 4. 프로덕션 빌드
-npm run build && npm start
 ```
 
-## 9개 언어
-
-| Locale | Path | Currency |
-|---|---|---|
-| `ko` | `/` (default) | 3,000만원 |
-| `en` | `/en` | $25K |
-| `ja` | `/ja` | 300万円 |
-| `zh-CN` | `/zh-CN` | 15万元 |
-| `zh-TW` | `/zh-TW` | 15萬元 |
-| `mn` | `/mn` | 80M MNT |
-| `fil` | `/fil` | ₱1.4M |
-| `th` | `/th` | 800,000 บาท |
-| `vi` | `/vi` | 600 triệu VND |
-
-번역 파일: `i18n/messages/{locale}.json` (9개 파일, 291 leaf keys 동일).
-
-## 8개 SERVICES 상세
-
-`/services/[slug]`:
-
-1. `branding` - 브랜드 전략·정체성
-2. `performance` - 퍼포먼스 광고
-3. `content` - 영상·이미지 콘텐츠
-4. `social` - 소셜·인플루언서
-5. `pr` - PR·이벤트·팝업
-6. `global` - 글로벌 진출
-7. `mso` - MSO·병원 경영지원
-8. `martech` - 마테크·자동화
-
-## 빌드 검증 (v9)
-
-```
-✓ Compiled successfully
-✓ Linting and checking validity of types
-✓ Generating static pages (150/150)
+```bash
+npm run dev
 ```
 
-150 페이지 정적 prerender:
-- 9 locale x 5 메인 페이지 = 45
-- 9 locale x 8 SERVICES 상세 = 72
-- 9 locale x 3 WORK 케이스 = 27
-- + sitemap, robots, API routes
+```bash
+npm run build
+```
 
-## 다음 단계
+## 문의 폼이 동작하려면
 
-1. **Notion CMS 세팅** - `NOTION_GUIDE.md` 참조 (인사이트, 케이스, 팀 DB 3개).
-2. **로고/이미지 교체** - `public/bnf-logo-*.png`, Unsplash 이미지를 자체 자산으로.
-3. **가짜 데이터 교체** - Work 케이스 결과, 통계(200+, 98%, 9개국, 1500+), 타임라인.
-4. **Vercel 배포** - `vercel --prod`. 환경변수는 대시보드에서.
-5. **Turnstile 활성화** - 폼 봇 방지 (선택).
-6. **도메인 연결** - `gbnf.kr` -> Vercel.
+문의는 두 경로 중 하나라도 성공하면 접수된 것으로 처리합니다. 둘 다 실패하면
+방문자에게 같은 내용을 이메일로 보낼 수 있는 링크를 보여줍니다.
 
-## 핵심 기술
+1. **메일 (Resend)** — Vercel 환경변수 `RESEND_API_KEY` 가 있어야 하고,
+   Resend 대시보드에서 `gbnf.kr` 도메인이 Verified 상태여야 합니다.
+   발신·수신 주소는 `lib/resend.ts` 에 `info@gbnf.kr` 로 고정되어 있습니다.
+2. **저장 (Supabase, 선택)** — `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` 를 넣고
+   `supabase/leads.sql` 을 한 번 실행하면 문의가 `leads` 테이블에 남습니다.
 
-- **Next.js 15** App Router, TypeScript
-- **next-intl 3.x** - 9개 언어 서브패스 라우팅
-- **Tailwind CSS** + CSS variables
-- **Framer Motion** - 스크롤 인터랙션
-- **Notion API** + ISR 60s
-- **Resend** - 트랜잭션 이메일
-- **Cloudflare Turnstile** - 봇 방지
-- **Vercel** - 배포·엣지
+실패 원인은 Vercel 로그에서 `[contact]` 로 검색하면 나옵니다.
 
----
+## 문구와 수치에 대한 원칙
 
-## v9 업데이트 사항
+사이트의 헤드라인이 "Data decides" 이므로, 확인되지 않은 수치·사례·연혁은 넣지 않습니다.
+플랫폼 화면 그림에는 숫자가 없으며 "개발 중"으로 표시합니다.
+Data Science 페이지의 문장은 `lib/references.ts` 의 문헌 번호와 연결되어 있으므로,
+문헌을 추가할 때는 목록 끝에 붙입니다.
 
-- 8개 SERVICES 상세 페이지 (브랜딩/퍼포먼스/콘텐츠/소셜/PR/글로벌/MSO/마테크)
-- 9개 언어 번역 풀세트 (총 2,619개 번역값)
-- About 페이지 - B&F 의미(Back & Front), 4원칙, 7항목 타임라인(2019~NOW)
-- Contact 페이지 - 폼 + 위치 + FAQ 6개
-- Work 케이스 상세 페이지 (placeholder 3개, Notion 연동 시 자동 확장)
-- 디자인 컬러 토큰: 화이트 베이스 + 블랙 + 그레이, 골드 액센트는 최소
+## 기술
 
-© 2026 B&F Inc. All rights reserved.
+Next.js 15 (App Router) · TypeScript · next-intl · Resend · Vercel
+
+© 2026 B&F Inc.
