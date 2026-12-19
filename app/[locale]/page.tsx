@@ -1,9 +1,10 @@
-import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Arrow } from '@/components/site/Arrow';
+import { ClaimReview } from '@/components/site/ClaimReview';
 import { Cta } from '@/components/site/Cta';
 import { Mesh } from '@/components/site/Mesh';
+import { PhotoSlider } from '@/components/site/PhotoSlider';
 import { PlatformMock } from '@/components/site/PlatformMock';
 import { ServiceGlyph } from '@/components/site/ServiceGlyph';
 import { SERVICE_SLUGS, groupOf, type ServiceSlug } from '@/lib/site';
@@ -11,6 +12,8 @@ import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
 import garden from '@/public/media/studio-garden.jpg';
 import wall from '@/public/media/studio-wall.jpg';
+import terrace from '@/public/media/studio-terrace.jpg';
+import room from '@/public/media/studio-room.jpg';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -160,9 +163,7 @@ export default async function HomePage({ params }: Props) {
             <h2 className="h2">{t('home.roots.title')}</h2>
             <p className="lead">{t('home.roots.text')}</p>
           </div>
-          <figure className="photo" style={{ aspectRatio: '3 / 2' }}>
-            <Image src={wall} alt={t('home.studio.alt.wall')} sizes="(max-width: 980px) 100vw, 58vw" placeholder="blur" />
-          </figure>
+          <ClaimReview caption={t('home.roots.illustration')} />
         </div>
       </section>
 
@@ -181,14 +182,17 @@ export default async function HomePage({ params }: Props) {
             </Link>
           </div>
         </div>
-        <div className="photos">
-          <figure className="photo a">
-            <Image src={workspace} alt={t('home.studio.alt.workspace')} sizes="(max-width: 980px) 100vw, 58vw" placeholder="blur" />
-          </figure>
-          <figure className="photo b">
-            <Image src={garden} alt={t('home.studio.alt.garden')} sizes="(max-width: 980px) 100vw, 42vw" placeholder="blur" />
-          </figure>
-        </div>
+        <PhotoSlider
+          prevLabel={t('home.studio.prev')}
+          nextLabel={t('home.studio.next')}
+          photos={[
+            { src: workspace, alt: t('home.studio.alt.workspace') },
+            { src: garden, alt: t('home.studio.alt.garden') },
+            { src: wall, alt: t('home.studio.alt.wall') },
+            { src: terrace, alt: t('home.studio.alt.terrace') },
+            { src: room, alt: t('home.studio.alt.room') },
+          ]}
+        />
       </section>
 
       <Cta />

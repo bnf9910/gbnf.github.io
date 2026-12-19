@@ -78,7 +78,8 @@
     "roots": {
       "label": "Where we started",
       "title": "We learned in a market that checks every claim.",
-      "text": "B&F began with clinics and beauty brands in Gangnam. Medical advertising in Korea is regulated by law and, in many channels, reviewed before it runs. Every clinic is compared with the one next door. Working there taught us to be careful with claims and exact with numbers."
+      "text": "B&F began with clinics and beauty brands in Gangnam. Medical advertising in Korea is regulated by law and, in many channels, reviewed before it runs. Every clinic is compared with the one next door. Working there taught us to be careful with claims and exact with numbers.",
+      "illustration": "Illustration of a copy review. Not a real advertisement or result."
     },
     "studio": {
       "label": "Studio",
@@ -91,7 +92,9 @@
         "terrace": "Wooden terrace with white chairs and plants, seen from above",
         "room": "A quiet room with linen curtains, a paper lantern and a window seat",
         "wall": "Board-formed concrete wall with planting along its base"
-      }
+      },
+      "prev": "Previous photos",
+      "next": "Next photos"
     },
     "cta": {
       "title": "Start a project",

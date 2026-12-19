@@ -1,12 +1,13 @@
-import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Cta } from '@/components/site/Cta';
 import { Mesh } from '@/components/site/Mesh';
+import { PhotoRow } from '@/components/site/PhotoRow';
 import { SITE } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
 import garden from '@/public/media/studio-garden.jpg';
 import terrace from '@/public/media/studio-terrace.jpg';
+import room from '@/public/media/studio-room.jpg';
 import wall from '@/public/media/studio-wall.jpg';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -32,14 +33,13 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <section className="section">
-        <div className="photos">
-          <figure className="photo a">
-            <Image src={workspace} alt={t('home.studio.alt.workspace')} sizes="(max-width: 980px) 100vw, 58vw" placeholder="blur" priority />
-          </figure>
-          <figure className="photo b">
-            <Image src={garden} alt={t('home.studio.alt.garden')} sizes="(max-width: 980px) 100vw, 42vw" placeholder="blur" />
-          </figure>
-        </div>
+        <PhotoRow
+          priority
+          photos={[
+            { src: workspace, alt: t('home.studio.alt.workspace') },
+            { src: garden, alt: t('home.studio.alt.garden') },
+          ]}
+        />
       </section>
 
       <section className="section tint">
@@ -86,14 +86,13 @@ export default async function AboutPage({ params }: Props) {
             </p>
           </div>
         </div>
-        <div className="photos">
-          <figure className="photo c">
-            <Image src={terrace} alt={t('home.studio.alt.terrace')} sizes="(max-width: 980px) 50vw, 33vw" placeholder="blur" />
-          </figure>
-          <figure className="photo d">
-            <Image src={wall} alt={t('home.studio.alt.wall')} sizes="(max-width: 980px) 100vw, 66vw" placeholder="blur" />
-          </figure>
-        </div>
+        <PhotoRow
+          photos={[
+            { src: terrace, alt: t('home.studio.alt.terrace') },
+            { src: wall, alt: t('home.studio.alt.wall') },
+            { src: room, alt: t('home.studio.alt.room') },
+          ]}
+        />
       </section>
 
       <Cta />
