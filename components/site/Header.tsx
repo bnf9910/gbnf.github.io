@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
-import { Link, usePathname, routing, localeLabels } from '@/i18n/routing';
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/routing';
 
 export function Header() {
   const t = useTranslations('nav');
-  const locale = useLocale();
   const pathname = usePathname();
   const isHome = pathname === '/';
 
@@ -40,19 +39,10 @@ export function Header() {
 
   const items = [
     { href: '/services', label: t('services') },
-    { href: '/method', label: t('method') },
+    { href: '/platform', label: t('platform') },
+    { href: '/data-science', label: t('method') },
     { href: '/about', label: t('about') },
   ];
-
-  const langSwitch = (
-    <div className="lang">
-      {routing.locales.map((l) => (
-        <Link key={l} href={pathname} locale={l} aria-current={l === locale ? 'true' : undefined}>
-          {localeLabels[l]}
-        </Link>
-      ))}
-    </div>
-  );
 
   return (
     <>
@@ -76,7 +66,6 @@ export function Header() {
         </nav>
 
         <div className="hdr-right">
-          {langSwitch}
           <Link href="/contact" className="hdr-contact btn btn-line" style={{ minHeight: 40, padding: '0 18px' }}>
             {t('contact')}
           </Link>
@@ -106,8 +95,7 @@ export function Header() {
           </nav>
           <div className="menu-foot">
             <a href="mailto:info@gbnf.kr">info@gbnf.kr</a>
-            {langSwitch}
-          </div>
+            </div>
         </div>
       )}
     </>

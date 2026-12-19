@@ -72,7 +72,8 @@ export default async function LabConcept({ params }: Props) {
         </Link>
         <nav>
           <Link href="/services">{t('nav.services')}</Link>
-          <Link href="/method">{t('nav.method')}</Link>
+          <Link href="/platform">{t('nav.platform')}</Link>
+          <Link href="/data-science">{t('nav.method')}</Link>
           <Link href="/about">{t('nav.about')}</Link>
           <Link href="/contact">{t('nav.contact')}</Link>
         </nav>
@@ -93,7 +94,7 @@ export default async function LabConcept({ params }: Props) {
           </div>
           <div className="lab-actions">
             <Link href="/contact">{t('home.hero.cta')}</Link>
-            <Link href="/method">{t('home.hero.secondary')}</Link>
+            <Link href="/data-science">{t('home.hero.secondary')}</Link>
           </div>
         </div>
 
@@ -226,7 +227,7 @@ export default async function LabConcept({ params }: Props) {
               );
             })}
           </ol>
-          <Link href="/method" className="lab-more">
+          <Link href="/data-science" className="lab-more">
             {t('home.method.link')} →
           </Link>
         </div>

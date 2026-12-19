@@ -28,34 +28,26 @@ const nextConfig = {
     optimizePackageImports: ['framer-motion', 'gsap'],
   },
   async redirects() {
-    // Languages and service pages from the previous site point to their new homes.
-    const oldLocales = 'ja|zh-CN|zh-TW|mn|fil|th|vi';
-    const oldServices = {
-      branding: '/campaigns',
-      performance: '/campaigns',
-      social: '/campaigns',
-      pr: '/experience',
-      martech: '/automation',
-      global: '',
-      mso: '',
+    // Addresses from earlier versions of the site point to their new homes.
+    const oldLocales = 'ko|ja|zh-CN|zh-TW|mn|fil|th|vi';
+    const moved = {
+      '/services/branding': '/services/campaigns',
+      '/services/performance': '/services/campaigns',
+      '/services/social': '/services/campaigns',
+      '/services/pr': '/services/experience',
+      '/services/martech': '/services/automation',
+      '/services/global': '/services',
+      '/services/mso': '/services',
+      '/method': '/data-science',
+      '/work': '/',
+      '/work/:slug': '/',
     };
 
-    const rules = [
+    return [
       { source: `/:locale(${oldLocales})`, destination: '/', permanent: false },
       { source: `/:locale(${oldLocales})/:path*`, destination: '/:path*', permanent: false },
+      ...Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: false })),
     ];
-    for (const prefix of ['', '/ko']) {
-      rules.push({ source: `${prefix}/work`, destination: prefix || '/', permanent: false });
-      rules.push({ source: `${prefix}/work/:slug`, destination: prefix || '/', permanent: false });
-      for (const [from, to] of Object.entries(oldServices)) {
-        rules.push({
-          source: `${prefix}/services/${from}`,
-          destination: `${prefix}/services${to}`,
-          permanent: false,
-        });
-      }
-    }
-    return rules;
   },
   async headers() {
     return [

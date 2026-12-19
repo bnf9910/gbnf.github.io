@@ -30,9 +30,17 @@ body:has(.concept) .ftr {
   background: #fff;
   color: #111;
 }
-@media (max-width: 520px) {
+/* On narrow screens the bar scrolls sideways. */
+@media (max-width: 760px) {
+  .switcher {
+    left: 10px;
+    right: 10px;
+    transform: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
   .switcher a {
-    padding: 9px 10px;
+    padding: 9px 11px;
     font-size: 12px;
   }
 }

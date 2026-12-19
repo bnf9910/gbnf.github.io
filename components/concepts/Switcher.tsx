@@ -6,6 +6,9 @@ const CONCEPTS = [
   { id: 'film', label: 'B · Film', href: '/concepts/film' },
   { id: 'lab', label: 'C · Lab', href: '/concepts/lab' },
   { id: 'poster', label: 'D · Poster', href: '/concepts/poster' },
+  { id: 'system', label: 'E · System', href: '/concepts/system' },
+  { id: 'studio', label: 'F · Studio', href: '/concepts/studio' },
+  { id: 'field', label: 'G · Field', href: '/concepts/field' },
 ] as const;
 
 /** Preview-only bar for comparing the design options. Removed once one is chosen. */

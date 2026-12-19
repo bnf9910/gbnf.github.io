@@ -17,6 +17,10 @@ Back (what makes it work)
 - Platforms & SaaS: websites, dashboards and subscription products.
 - Infrastructure: servers, storage and security.
 
+## Platform
+
+B&F Platform is client software in development: campaigns, content approvals, spend and results on one screen, with the source of every figure.
+
 ## Method
 
 B&F states six measurement standards on its Method page, each tied to published research: set the metric before the campaign, separate what the ad caused from what would have happened anyway, run experiments properly, report uncertainty, say when data cannot answer, and label models as models.
@@ -25,10 +29,10 @@ B&F states six measurement standards on its Method page, each tied to published 
 
 - Home: https://gbnf.kr
 - Services: https://gbnf.kr/services
-- Method: https://gbnf.kr/method
+- Platform: https://gbnf.kr/platform
+- Data Science: https://gbnf.kr/data-science
 - Studio: https://gbnf.kr/about
 - Contact: https://gbnf.kr/contact
-- Korean: https://gbnf.kr/ko
 
 ## Contact
 

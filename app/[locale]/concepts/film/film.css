@@ -279,16 +279,6 @@
   color: rgba(243, 238, 228, 0.55);
 }
 
-html:lang(ko) .film-title,
-html:lang(ko) .plate h2,
-html:lang(ko) .film-method h2,
-html:lang(ko) .film-cta h2 {
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-}
-html:lang(ko) .film-title {
-  font-size: clamp(36px, 6.6vw, 116px);
-}
 
 @media (max-width: 900px) {
   .film-bar {

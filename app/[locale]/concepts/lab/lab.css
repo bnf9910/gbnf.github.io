@@ -370,13 +370,6 @@
   color: var(--soft);
 }
 
-html:lang(ko) .lab-hero h1,
-html:lang(ko) .lab-big {
-  font-size: clamp(36px, 5.4vw, 92px);
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-  font-weight: 600;
-}
 
 @media (max-width: 900px) {
   .lab-bar {
@@ -385,7 +378,7 @@ html:lang(ko) .lab-big {
   .lab-place {
     display: none;
   }
-  .lab-bar nav a:nth-child(-n + 3) {
+  .lab-bar nav a:nth-child(-n + 4) {
     display: none;
   }
   .lab-hero,

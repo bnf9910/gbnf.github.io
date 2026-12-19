@@ -30,7 +30,8 @@ export default async function PosterConcept({ params }: Props) {
           </Link>
           <nav>
             <Link href="/services">{t('nav.services')}</Link>
-            <Link href="/method">{t('nav.method')}</Link>
+            <Link href="/platform">{t('nav.platform')}</Link>
+            <Link href="/data-science">{t('nav.method')}</Link>
             <Link href="/about">{t('nav.about')}</Link>
           </nav>
           <Link href="/contact" className="po-pill lemon">
@@ -120,7 +121,7 @@ export default async function PosterConcept({ params }: Props) {
             </li>
           ))}
         </ol>
-        <Link href="/method" className="po-pill white">
+        <Link href="/data-science" className="po-pill white">
           {t('home.method.link')}
           <Arrow />
         </Link>

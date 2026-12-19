@@ -60,12 +60,6 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={archivo.variable}>
       <head>
-        {/* Korean text falls back to Pretendard, loaded in small unicode-range subsets. */}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(getOrganizationSchema()) }}

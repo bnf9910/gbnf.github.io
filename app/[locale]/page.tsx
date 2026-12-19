@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Arrow } from '@/components/site/Arrow';
+import { PlatformMock } from '@/components/site/PlatformMock';
 import { BACK, FRONT, SITE } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
@@ -47,11 +48,12 @@ const BARS = (() => {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'home' });
+  const tAll = await getTranslations({ locale });
+  const t = (key: string) => (key.startsWith('platform.') ? tAll(key) : tAll(`home.${key}`));
   const s = await getTranslations({ locale, namespace: 'services.items' });
 
-  const noise = t.raw('hero.noise') as string[];
-  const methodItems = t.raw('method.items') as Array<{ title: string; text: string }>;
+  const noise = tAll.raw('home.hero.noise') as string[];
+  const methodItems = tAll.raw('home.method.items') as Array<{ title: string; text: string }>;
 
   return (
     <>
@@ -100,7 +102,7 @@ export default async function HomePage({ params }: Props) {
                 {t('hero.cta')}
                 <Arrow />
               </Link>
-              <Link href="/method" className="btn btn-line">
+              <Link href="/data-science" className="btn btn-line">
                 {t('hero.secondary')}
               </Link>
             </div>
@@ -144,13 +146,34 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
+      {/* PLATFORM */}
+      <section className="plat section wrap">
+        <div className="grid">
+          <div className="plat-head">
+            <p className="t-label">
+              <span className="dot" />
+              {t('platform.homeLabel')} · {t('platform.status')}
+            </p>
+            <h2 className="t-h2">{t('platform.homeTitle')}</h2>
+            <p className="t-lead">{t('platform.homeText')}</p>
+            <Link href="/platform" className="link">
+              {t('platform.homeLink')}
+              <Arrow />
+            </Link>
+          </div>
+          <div className="plat-mock">
+            <PlatformMock caption={t('platform.illustration')} />
+          </div>
+        </div>
+      </section>
+
       {/* METHOD */}
       <section className="section wrap">
         <div className="grid">
           <div className="mt-head">
             <h2 className="t-title">{t('method.title')}</h2>
             <p className="t-lead">{t('method.lede')}</p>
-            <Link href="/method" className="link">
+            <Link href="/data-science" className="link">
               {t('method.link')}
               <Arrow />
             </Link>

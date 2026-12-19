@@ -1,6 +1,6 @@
 # B&F (gbnf.kr)
 
-**B&F** 회사 웹사이트. 영어가 기본(`/`), 한국어는 `/ko`.
+**B&F** 회사 웹사이트. 영어 전용입니다.
 메시지: *AI assists. Data decides.*
 
 ## 구조
@@ -10,7 +10,8 @@ app/
 ├── [locale]/
 │   ├── page.tsx              # 홈 (히어로 모션 + Front/Back + 방법론 + 스튜디오)
 │   ├── services/             # 서비스 목록, [slug] 상세 (Front 3개, Back 4개)
-│   ├── method/               # "Data is science." 측정 기준 6가지 + 참고 문헌
+│   ├── platform/             # 고객용 플랫폼 소개 (개발 중)
+│   ├── data-science/         # 측정 기준 6가지, 용어 정의, 참고 문헌
 │   ├── about/                # 스튜디오 소개
 │   ├── contact/              # 문의 폼
 │   └── layout.tsx
@@ -18,12 +19,18 @@ app/
 ├── globals.css               # 전체 스타일
 ├── robots.ts, sitemap.ts
 components/site/              # Header, Footer, ContactForm, Arrow
-i18n/messages/{en,ko}.json    # 모든 문구
+i18n/messages/en.json         # 모든 문구
 lib/site.ts                   # 회사 정보, 서비스 목록
 lib/references.ts             # 방법론 페이지 참고 문헌
 public/media/                 # 스튜디오 사진
 supabase/leads.sql            # 문의 저장 테이블 (선택)
 ```
+
+## 디자인 시안 (임시)
+
+`/concepts/film`, `/concepts/lab`, `/concepts/poster`, `/concepts/system`, `/concepts/studio`,
+`/concepts/field` 는 홈 디자인을 비교하기 위한 미리보기 페이지입니다. 검색엔진에 노출되지 않으며,
+시안이 정해지면 `app/[locale]/concepts` 와 `components/concepts` 를 지웁니다.
 
 ## 실행
 

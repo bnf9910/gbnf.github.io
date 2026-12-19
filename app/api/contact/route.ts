@@ -14,7 +14,7 @@ const ContactSchema = z.object({
   phone: z.string().trim().max(40).optional().default(''),
   topic: z.string().trim().max(80).optional().default(''),
   message: z.string().trim().min(1).max(4000),
-  locale: z.enum(['en', 'ko']).catch('en'),
+  locale: z.literal('en').catch('en'),
   // Honeypot. Real visitors leave it empty.
   website: z.string().optional(),
 });
@@ -111,7 +111,7 @@ async function emailLead(lead: Lead): Promise<Outcome> {
     await getResend().emails.send({
       from: `BnF <${RESEND_FROM}>`,
       to: lead.email,
-      subject: lead.locale === 'ko' ? '[B&F] 문의가 정상 접수되었습니다' : '[B&F] We received your inquiry',
+      subject: '[B&F] We received your inquiry',
       react: ContactAutoReply({ name: lead.name, locale: lead.locale }),
     });
   } catch (error) {

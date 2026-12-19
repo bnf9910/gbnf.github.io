@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { routing, type Locale } from '@/i18n/routing';
+import { routing } from '@/i18n/routing';
 import { SITE } from '@/lib/site';
 
 function localeUrl(locale: string, path: string): string {
@@ -39,7 +39,7 @@ export function buildMetadata({
       description,
       url: canonical,
       siteName: SITE.name,
-      locale: (locale as Locale) === 'ko' ? 'ko_KR' : 'en_US',
+      locale: 'en_US',
       type: 'website',
       images: [{ url: image, width: 1200, height: 630, alt: SITE.name }],
     },

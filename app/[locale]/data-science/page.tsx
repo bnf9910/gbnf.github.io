@@ -8,12 +8,19 @@ interface Standard {
   title: string;
   text: string;
   refs: number[];
+  tag: string;
+}
+
+interface Term {
+  term: string;
+  def: string;
+  formula?: string;
 }
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'method' });
-  return buildMetadata({ title: t('title'), description: t('lede'), locale, path: '/method' });
+  return buildMetadata({ title: t('title'), description: t('lede'), locale, path: '/data-science' });
 }
 
 export default async function MethodPage({ params }: Props) {
@@ -21,6 +28,7 @@ export default async function MethodPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'method' });
   const standards = t.raw('standards') as Standard[];
+  const terms = t.raw('terms') as Term[];
 
   return (
     <>
@@ -35,8 +43,11 @@ export default async function MethodPage({ params }: Props) {
         {standards.map((item, i) => (
           <article key={item.title} className="std grid">
             <span className="num">{i + 1}</span>
-            <h2 className="t-h2">{item.title}</h2>
-            <p>
+            <div className="std-head">
+              <h2 className="t-h2">{item.title}</h2>
+              <p className="std-tag">{item.tag}</p>
+            </div>
+            <p className="std-text">
               {item.text}
               {item.refs.map((n) => (
                 <a key={n} className="cite" href={`#ref-${n}`}>
@@ -46,6 +57,26 @@ export default async function MethodPage({ params }: Props) {
             </p>
           </article>
         ))}
+      </section>
+
+      <section className="terms section wrap rule">
+        <div className="grid">
+          <div className="terms-head">
+            <p className="t-label">{t('termsLabel')}</p>
+            <h2 className="t-h2">{t('termsTitle')}</h2>
+          </div>
+          <dl className="terms-list">
+            {terms.map((item) => (
+              <div key={item.term}>
+                <dt className="t-h3">{item.term}</dt>
+                <dd>
+                  {item.def}
+                  {item.formula && <code>{item.formula}</code>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       <section className="section wrap on-ink">

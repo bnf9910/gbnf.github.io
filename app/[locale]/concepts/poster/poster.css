@@ -352,19 +352,6 @@
   font-weight: 500;
 }
 
-html:lang(ko) .po-title,
-html:lang(ko) .po-h2,
-html:lang(ko) .po-card h2 {
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-}
-html:lang(ko) .po-title {
-  font-size: clamp(30px, 7.6vw, 140px);
-}
-html:lang(ko) .po-h2 {
-  font-size: clamp(32px, 7vw, 132px);
-}
 
 @media (max-width: 900px) {
   .po-bar nav {

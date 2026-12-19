@@ -5,12 +5,13 @@
   },
   "nav": {
     "services": "Services",
-    "method": "Method",
+    "method": "Data Science",
     "about": "Studio",
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close",
-    "home": "B&F home"
+    "home": "B&F home",
+    "platform": "Platform"
   },
   "home": {
     "hero": {
@@ -39,8 +40,8 @@
       "sub": "What makes it work."
     },
     "method": {
-      "title": "Data is science.",
-      "lede": "A number is only as good as the way it was measured. So we borrow our standards from experimental research.",
+      "title": "Data Science",
+      "lede": "A number is only as good as the way it was measured. We check ours with experimental design, causal inference and statistical testing.",
       "items": [
         {
           "title": "Set the metric before the spend.",
@@ -55,7 +56,7 @@
           "text": "A result comes as a range, with the conditions it was measured under."
         }
       ],
-      "link": "Read the full method"
+      "link": "Read how we measure"
     },
     "studio": {
       "label": "Studio",
@@ -191,8 +192,8 @@
     }
   },
   "method": {
-    "title": "Data is science.",
-    "lede": "Marketing data is easy to produce and hard to trust. These are the standards we work to. Each one comes from published research, listed at the end of this page.",
+    "title": "Data Science",
+    "lede": "Marketing data is easy to produce and hard to trust. We apply the methods of data science to it: experimental design, causal inference and statistical testing. Each standard below comes from published research, listed at the end of this page.",
     "standardsLabel": "Six standards",
     "standards": [
       {
@@ -200,7 +201,8 @@
         "text": "The metric, the comparison and the time window are written down before any money is spent. Choosing them after the results are in is how almost any campaign can be presented as a success. Researchers call this flexibility in analysis, and it has been shown to produce false positives at high rates.",
         "refs": [
           1
-        ]
+        ],
+        "tag": "Pre-specification"
       },
       {
         "title": "Separate what the ad caused from what would have happened anyway.",
@@ -208,7 +210,8 @@
         "refs": [
           2,
           3
-        ]
+        ],
+        "tag": "Causal inference · Incrementality"
       },
       {
         "title": "Run experiments properly.",
@@ -216,21 +219,24 @@
         "refs": [
           4,
           5
-        ]
+        ],
+        "tag": "Randomised controlled experiments · Statistical power"
       },
       {
         "title": "Report the uncertainty.",
         "text": "A result is given as a range, with the conditions it was measured under. A p-value does not measure the size or the importance of an effect, and a decision should not rest on whether it crossed a threshold.",
         "refs": [
           6
-        ]
+        ],
+        "tag": "Confidence intervals · Statistical significance"
       },
       {
         "title": "Say so when the data cannot answer.",
         "text": "The effect of advertising is small next to the ordinary variation in sales. Some questions need more budget or more time than a campaign has. In those cases the accurate report is that the result is inconclusive.",
         "refs": [
           7
-        ]
+        ],
+        "tag": "Signal-to-noise · Minimum detectable effect"
       },
       {
         "title": "Label a model as a model.",
@@ -238,7 +244,8 @@
         "refs": [
           8,
           9
-        ]
+        ],
+        "tag": "Geo experiments · Media mix modelling"
       }
     ],
     "ai": {
@@ -261,7 +268,41 @@
       ]
     },
     "refsLabel": "References",
-    "refsNote": "Numbers in brackets refer to this list."
+    "refsNote": "Numbers in brackets refer to this list.",
+    "termsLabel": "Terms",
+    "termsTitle": "The vocabulary we report in.",
+    "terms": [
+      {
+        "term": "Counterfactual",
+        "def": "What would have happened without the ad. It cannot be observed directly, so it is estimated from a comparison group."
+      },
+      {
+        "term": "Incrementality",
+        "def": "The part of a result that the ad caused.",
+        "formula": "incremental result = result with the ad − result without it"
+      },
+      {
+        "term": "Incremental ROAS",
+        "def": "Return measured on caused revenue only, not on every sale an ad platform attributes to itself.",
+        "formula": "iROAS = incremental revenue ÷ ad spend"
+      },
+      {
+        "term": "Statistical power",
+        "def": "The probability that a test detects an effect of a given size when the effect is real. It depends on the sample size, the size of the effect and how much the outcome varies."
+      },
+      {
+        "term": "Minimum detectable effect",
+        "def": "The smallest effect a test can reliably detect with the sample it has. A test that is too small cannot tell a weak campaign from a useless one."
+      },
+      {
+        "term": "Confidence interval",
+        "def": "The range of effect sizes consistent with the data at a stated confidence level, usually 95%."
+      },
+      {
+        "term": "p-value",
+        "def": "The probability of seeing a result at least this extreme if there were no effect at all. It is not the probability that the result is true."
+      }
+    ]
   },
   "about": {
     "title": "A marketing company that builds its own tools.",
@@ -355,5 +396,41 @@
     "colSide": "Side",
     "colMeasure": "Measured by",
     "refs": "References"
+  },
+  "platform": {
+    "status": "In development",
+    "title": "One screen for what your marketing is doing.",
+    "lede": "B&F Platform is the software we are building for our clients. Campaigns, content, spend and results sit in one place, with the source of every figure.",
+    "featuresLabel": "What it does",
+    "features": [
+      {
+        "title": "Live status",
+        "text": "What is running this week, what is waiting for your approval, and what ships next."
+      },
+      {
+        "title": "Spend to revenue",
+        "text": "Ad spend, enquiries, bookings and revenue on one line per channel."
+      },
+      {
+        "title": "Approvals",
+        "text": "Copy, design and video in one review queue. Nothing goes out without a sign-off."
+      },
+      {
+        "title": "Reports that cite their sources",
+        "text": "Weekly and monthly reports are assembled automatically. Every figure links to where it came from."
+      },
+      {
+        "title": "Questions in plain language",
+        "text": "Ask about your numbers and get an answer with the data behind it."
+      }
+    ],
+    "forLabel": "Who it is for",
+    "forText": "Clinics and brands that work with B&F. Access for companies that want the software on its own is planned.",
+    "cta": "Ask for a demo",
+    "homeLabel": "Platform",
+    "homeTitle": "The platform behind the work.",
+    "homeText": "We are building the software our clients log in to: campaigns, spend and results on one screen, with the source of every figure.",
+    "homeLink": "About the platform",
+    "illustration": "Interface illustration. The product is in development."
   }
 }

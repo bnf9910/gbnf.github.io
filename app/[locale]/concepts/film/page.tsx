@@ -38,7 +38,8 @@ export default async function FilmConcept({ params }: Props) {
         <header className="film-bar">
           <nav>
             <Link href="/services">{t('nav.services')}</Link>
-            <Link href="/method">{t('nav.method')}</Link>
+            <Link href="/platform">{t('nav.platform')}</Link>
+            <Link href="/data-science">{t('nav.method')}</Link>
             <Link href="/about">{t('nav.about')}</Link>
           </nav>
           <Link href="/" className="film-logo">
@@ -114,7 +115,7 @@ export default async function FilmConcept({ params }: Props) {
             <em>{t('home.method.title')}</em>
           </h2>
           <p>{t('home.method.lede')}</p>
-          <Link href="/method" className="film-link dark">
+          <Link href="/data-science" className="film-link dark">
             {t('home.method.link')}
           </Link>
         </div>
