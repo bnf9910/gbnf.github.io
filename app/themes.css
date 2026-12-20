@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Colour options (preview)
+
+   Three alternatives to the current colours and hero background, switched
+   by data-theme on <html>. The current look needs none of this file. Once
+   an option is chosen its values move into globals.css and this file goes.
+   ========================================================================== */
+
+/* Background drawings: hidden unless their option is active. */
+.scene {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 72%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+}
+.page-hero .scene {
+  width: 46%;
+  opacity: 0.75;
+}
+.cta .scene {
+  width: 100%;
+  opacity: 0.7;
+  /* Keep the drawing clear of the centred headline. */
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, transparent 62%, #000 100%);
+  mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, transparent 62%, #000 100%);
+}
+@media (max-width: 980px) {
+  .hero .scene,
+  .page-hero .scene {
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* The switch itself. */
+.theme-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.94);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.theme-switch span {
+  padding: 0 8px 0 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.theme-switch button {
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.86);
+}
+.theme-switch button[aria-pressed='true'] {
+  background: #fff;
+  color: #141416;
+}
+@media (max-width: 520px) {
+  .theme-switch span {
+    display: none;
+  }
+  .theme-switch button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Shared by all three: no blurred colour field, no multi-colour gradients. */
+html[data-theme] .mesh {
+  display: none;
+}
+html[data-theme] .grad {
+  background: none;
+  color: var(--c1);
+}
+html[data-theme] .dark .steps::before {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ==========================================================================
+   A · Signal — paper, ink and one vermilion. Graph paper and a fitted line.
+   ========================================================================== */
+html[data-theme='signal'] {
+  --bg: #f5f2ea;
+  --bg-rgb: 245, 242, 234;
+  --ink: #111110;
+  --ink-rgb: 17, 17, 16;
+  --soft: #5f5c55;
+  --tint: #ece8dd;
+  --c1: #f0421c;
+  --c1-rgb: 240, 66, 28;
+  --c2: #f0421c;
+  --c3: #bf2d08;
+  --c3-rgb: 191, 45, 8;
+  --c4: #e0a100;
+  --c4-rgb: 224, 161, 0;
+  --c4-ink: #6b4b00;
+  --hl: #ff7350;
+  --shadow-rgb: 17, 17, 16;
+  --ink-2: #1c1b19;
+}
+[data-theme='signal'] .f-signal {
+  display: block;
+}
+[data-theme='signal'] :is(.hero, .page-hero, .cta, .cr-stage) {
+  background-image: linear-gradient(rgba(var(--ink-rgb), 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--ink-rgb), 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+[data-theme='signal'] .cr-stage {
+  background-color: var(--tint);
+}
+.f-pt {
+  fill: rgba(var(--ink-rgb), 0.2);
+}
+.f-hot {
+  fill: var(--c1);
+}
+.f-band {
+  fill: rgba(var(--c1-rgb), 0.1);
+}
+.f-fit {
+  fill: none;
+  stroke: var(--c1);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.f-note {
+  font-family: var(--mono);
+  font-size: 15px;
+  fill: var(--soft);
+}
+[data-theme='signal'] .tile.promo {
+  background: #d4370f;
+}
+[data-theme='signal'] .tile.promo p {
+  color: rgba(255, 255, 255, 0.92);
+}
+[data-theme='signal'] .pm {
+  --pm-accent: var(--c1);
+}
+[data-theme='signal'] .steps::before {
+  background: rgba(var(--ink-rgb), 0.26);
+}
+
+/* ==========================================================================
+   B and C share solid colour blocks for the hero, page hero and closing CTA.
+   ========================================================================== */
+html:is([data-theme='cobalt'], [data-theme='heritage']) :is(.hero, .page-hero, .cta) {
+  --bg-rgb: var(--block-rgb);
+  --ink: var(--on-block);
+  --soft: var(--on-block-soft);
+  --line: var(--on-block-line);
+  --c3: var(--hl);
+  background-color: rgb(var(--block-rgb));
+  border-color: transparent;
+  color: var(--on-block);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) :is(.hero, .page-hero, .cta) .grad {
+  color: var(--hl);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) :is(.hero, .page-hero, .cta) .btn {
+  background: var(--on-block);
+  color: var(--ink0);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) :is(.hero, .page-hero) .chip {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--on-block);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) :is(.hero, .page-hero) .chip i {
+  background: var(--hl);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) :is(.hero, .page-hero, .cta) :focus-visible {
+  outline-color: var(--hl);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) .cr-card {
+  background: #fff;
+}
+/* The interface drawings inside a block keep the page's own colours. */
+html:is([data-theme='cobalt'], [data-theme='heritage']) .hero-ui {
+  --ink: var(--ink0);
+  --soft: var(--soft0);
+  --line: rgba(var(--ink-rgb), 0.1);
+  --c3: var(--c30);
+  color: var(--ink0);
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) .hero-ui :is(.caption, figcaption) {
+  color: var(--on-block-soft);
+}
+[data-theme='cobalt'] .hero-ui :is(.caption, figcaption) {
+  color: #fff;
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) .field [aria-invalid='true'] {
+  border-color: #d92d20;
+}
+html:is([data-theme='cobalt'], [data-theme='heritage']) .form-status.is-error {
+  background: rgba(217, 45, 32, 0.1);
+}
+
+/* ==========================================================================
+   B · Cobalt — a solid blue block, lime highlight, a chart drawn in halftone.
+   ========================================================================== */
+html[data-theme='cobalt'] {
+  --ink: #0a0e23;
+  --ink0: #0a0e23;
+  --ink-rgb: 10, 14, 35;
+  --soft: #565d73;
+  --soft0: #565d73;
+  --tint: #f2f4fb;
+  --c1: #2238f5;
+  --c1-rgb: 34, 56, 245;
+  --c2: #2238f5;
+  --c3: #2238f5;
+  --c30: #2238f5;
+  --c3-rgb: 34, 56, 245;
+  --c4: #c6f432;
+  --c4-rgb: 198, 244, 50;
+  --c4-ink: #4a5f00;
+  --hl: #c6f432;
+  --shadow-rgb: 16, 28, 120;
+  --ink-2: #141a3a;
+  --block-rgb: 34, 56, 245;
+  --on-block: #ffffff;
+  --on-block-soft: rgba(255, 255, 255, 0.82);
+  --on-block-line: rgba(255, 255, 255, 0.26);
+}
+[data-theme='cobalt'] .f-cobalt {
+  display: block;
+}
+.f-cobalt circle {
+  fill: rgba(255, 255, 255, 0.17);
+}
+[data-theme='cobalt'] .hero-ui .pm {
+  --pm-bg: rgba(255, 255, 255, 0.95);
+}
+[data-theme='cobalt'] .hero-ui .wf-win {
+  background: rgba(255, 255, 255, 0.95);
+}
+[data-theme='cobalt'] .hero-ui :is(.pm-win, .wf-win) {
+  box-shadow: 0 40px 90px rgba(4, 10, 90, 0.5);
+}
+[data-theme='cobalt'] .tile.promo {
+  background: var(--c1);
+}
+[data-theme='cobalt'] .steps::before {
+  background: var(--c1);
+}
+[data-theme='cobalt'] .cr-stage {
+  background: radial-gradient(rgba(255, 255, 255, 0.22) 1.6px, transparent 2.2px) 0 0 / 20px 20px, var(--c1);
+}
+
+/* ==========================================================================
+   C · Heritage — the black, ivory and gold of the existing B&F mark.
+   ========================================================================== */
+html[data-theme='heritage'] {
+  --bg: #f6f3ec;
+  --bg-rgb: 246, 243, 236;
+  --ink: #0c0c0b;
+  --ink0: #0c0c0b;
+  --ink-rgb: 12, 12, 11;
+  --soft: #625e55;
+  --soft0: #625e55;
+  --tint: #ebe7dc;
+  --c1: #b8935a;
+  --c1-rgb: 184, 147, 90;
+  --c2: #b8935a;
+  --c3: #7d5e26;
+  --c30: #7d5e26;
+  --c3-rgb: 125, 94, 38;
+  --c4: #b8935a;
+  --c4-rgb: 184, 147, 90;
+  --c4-ink: #6a4f1c;
+  --hl: #d9b97c;
+  --shadow-rgb: 12, 12, 11;
+  --ink-2: #1a1917;
+  --block-rgb: 12, 12, 11;
+  --on-block: #f6f3ec;
+  --on-block-soft: rgba(246, 243, 236, 0.7);
+  --on-block-line: rgba(246, 243, 236, 0.18);
+}
+[data-theme='heritage'] .f-heritage {
+  display: block;
+}
+[data-theme='heritage'] .cta .scene {
+  opacity: 1;
+}
+.f-ring {
+  fill: none;
+  stroke: rgba(217, 185, 124, 0.3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.f-axis {
+  fill: none;
+  stroke: rgba(217, 185, 124, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+  vector-effect: non-scaling-stroke;
+}
+.f-read {
+  fill: #d9b97c;
+}
+.f-core {
+  fill: #d9b97c;
+  filter: drop-shadow(0 0 14px rgba(217, 185, 124, 0.9));
+}
+/* The platform drawing takes its dark form on the black hero. */
+[data-theme='heritage'] .hero-ui .pm {
+  --pm-bg: #1a1917;
+  --pm-fg: #f6f3ec;
+  --pm-dim: rgba(246, 243, 236, 0.6);
+  --pm-line: rgba(246, 243, 236, 0.14);
+  --pm-card: rgba(246, 243, 236, 0.05);
+  --pm-accent: var(--hl);
+}
+[data-theme='heritage'] .hero-ui .wf-win {
+  background: var(--bg);
+}
+[data-theme='heritage'] .hero-ui :is(.pm-win, .wf-win) {
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+}
+[data-theme='heritage'] .flow-chip {
+  background: var(--bg);
+}
+[data-theme='heritage'] .tile.promo {
+  background: var(--c1);
+  color: var(--ink);
+}
+[data-theme='heritage'] .tile.promo :is(.kicker, p) {
+  color: rgba(var(--ink-rgb), 0.76);
+}
+[data-theme='heritage'] .steps::before {
+  background: var(--c1);
+}
+[data-theme='heritage'] .cr-stage {
+  background: radial-gradient(70% 80% at 88% 8%, rgba(184, 147, 90, 0.42), transparent 70%), #0c0c0b;
+}

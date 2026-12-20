@@ -9,12 +9,23 @@
   --bg: #ffffff;
   --ink: #0b1020;
   --soft: #5a6173;
-  --line: rgba(11, 16, 32, 0.1);
+  --line: rgba(var(--ink-rgb), 0.1);
   --tint: #f5f5f8;
   --c1: #ff5a1f;
   --c2: #ff2f7d;
   --c3: #6d3bff;
   --c4: #ffc233;
+  /* The same colours as channel triplets, for translucent uses. */
+  --ink-rgb: 11, 16, 32;
+  --bg-rgb: 255, 255, 255;
+  --c1-rgb: 255, 90, 31;
+  --c3-rgb: 109, 59, 255;
+  --c4-rgb: 255, 194, 51;
+  --c4-ink: #8a5a00;
+  --shadow-rgb: 40, 20, 90;
+  --ink-2: #121829;
+  /* Highlight colour on dark surfaces. */
+  --hl: var(--c4);
   --pad: clamp(20px, 4.4vw, 72px);
   --gap: 14px;
   --radius: 20px;
@@ -127,7 +138,7 @@ button:hover > .arrow {
 }
 .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(11, 16, 32, 0.22);
+  box-shadow: 0 10px 24px rgba(var(--ink-rgb), 0.22);
 }
 .btn.big {
   padding: 15px 22px;
@@ -169,7 +180,7 @@ button:hover > .arrow {
   height: 7px;
   border-radius: 50%;
   background: var(--c1);
-  box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.18);
+  box-shadow: 0 0 0 4px rgba(var(--c1-rgb), 0.18);
 }
 .actions {
   display: flex;
@@ -194,7 +205,7 @@ button:hover > .arrow {
   justify-content: space-between;
   gap: 20px;
   padding: 14px var(--pad);
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(var(--bg-rgb), 0.76);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -243,7 +254,7 @@ button:hover > .arrow {
   flex-direction: column;
   justify-content: space-between;
   padding: 28px var(--pad) 32px;
-  background: #fff;
+  background: var(--bg);
   overflow-y: auto;
 }
 .menu-links a {
@@ -346,7 +357,7 @@ button:hover > .arrow {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #fff 24%, rgba(255, 255, 255, 0) 64%);
+  background: linear-gradient(90deg, rgb(var(--bg-rgb)) 24%, rgba(var(--bg-rgb), 0) 64%);
 }
 .hero h1 {
   margin-top: clamp(20px, 2.4vw, 36px);
@@ -377,7 +388,7 @@ button:hover > .arrow {
   padding: 12px 14px;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 20px 50px rgba(11, 16, 32, 0.18);
+  box-shadow: 0 20px 50px rgba(var(--ink-rgb), 0.18);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
@@ -449,7 +460,7 @@ button:hover > .arrow {
   color: rgba(255, 255, 255, 0.7);
 }
 .dark .kicker {
-  color: var(--c4);
+  color: var(--hl);
 }
 .head {
   display: grid;
@@ -509,7 +520,7 @@ a.card,
 a.card:hover,
 .tile:hover {
   transform: translateY(-3px);
-  box-shadow: 0 22px 44px rgba(11, 16, 32, 0.12);
+  box-shadow: 0 22px 44px rgba(var(--ink-rgb), 0.12);
 }
 .num {
   display: grid;
@@ -602,7 +613,7 @@ a.card:hover,
 }
 .tile.is-dark .glyph,
 .dark .glyph {
-  color: var(--c4);
+  color: var(--hl);
 }
 .tile.promo .text-link {
   position: absolute;
@@ -637,7 +648,7 @@ a.card:hover,
   color: var(--c3);
 }
 .dark .steps code {
-  color: var(--c4);
+  color: var(--hl);
 }
 .steps .h3 {
   margin-top: 18px;
@@ -773,19 +784,19 @@ a.card:hover,
    ========================================================================== */
 .pm {
   --pm-bg: rgba(255, 255, 255, 0.86);
-  --pm-fg: #0b1020;
-  --pm-dim: rgba(11, 16, 32, 0.56);
-  --pm-line: rgba(11, 16, 32, 0.1);
+  --pm-fg: var(--ink);
+  --pm-dim: rgba(var(--ink-rgb), 0.56);
+  --pm-line: rgba(var(--ink-rgb), 0.1);
   --pm-card: rgba(255, 255, 255, 0.9);
   --pm-accent: var(--c3);
 }
 .dark .pm {
-  --pm-bg: #121829;
+  --pm-bg: var(--ink-2);
   --pm-fg: #ffffff;
   --pm-dim: rgba(255, 255, 255, 0.6);
   --pm-line: rgba(255, 255, 255, 0.14);
   --pm-card: rgba(255, 255, 255, 0.05);
-  --pm-accent: var(--c4);
+  --pm-accent: var(--hl);
 }
 .pm-win {
   background: var(--pm-bg);
@@ -797,7 +808,7 @@ a.card:hover,
   line-height: 1.3;
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 40px 90px rgba(40, 20, 90, 0.28), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
+  box-shadow: 0 40px 90px rgba(var(--shadow-rgb), 0.28), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
 }
 .dark .pm-win {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
@@ -925,15 +936,15 @@ a.card:hover,
   padding: clamp(20px, 3.4vw, 48px) clamp(16px, 3vw, 44px);
   border-radius: var(--radius);
   overflow: hidden;
-  background: radial-gradient(60% 70% at 82% 12%, rgba(255, 90, 31, 0.42), transparent 70%),
-    radial-gradient(55% 65% at 12% 88%, rgba(109, 59, 255, 0.4), transparent 70%),
-    radial-gradient(45% 55% at 70% 92%, rgba(255, 194, 51, 0.45), transparent 70%), var(--tint);
+  background: radial-gradient(60% 70% at 82% 12%, rgba(var(--c1-rgb), 0.42), transparent 70%),
+    radial-gradient(55% 65% at 12% 88%, rgba(var(--c3-rgb), 0.4), transparent 70%),
+    radial-gradient(45% 55% at 70% 92%, rgba(var(--c4-rgb), 0.45), transparent 70%), var(--tint);
 }
 .cr-card {
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--line);
-  box-shadow: 0 30px 70px rgba(40, 20, 90, 0.2);
+  box-shadow: 0 30px 70px rgba(var(--shadow-rgb), 0.2);
   font-size: 14px;
   overflow: hidden;
 }
@@ -978,7 +989,7 @@ a.card:hover,
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
-  background: rgba(109, 59, 255, 0.1);
+  background: rgba(var(--c3-rgb), 0.1);
   color: var(--c3);
 }
 .cr-card li.is-cut .cr-text {
@@ -990,15 +1001,15 @@ a.card:hover,
   border: 1.5px solid var(--soft);
 }
 .cr-card li.is-cut .cr-chip {
-  background: rgba(11, 16, 32, 0.06);
+  background: rgba(var(--ink-rgb), 0.06);
   color: var(--soft);
 }
 .cr-card li.is-wait .cr-mark {
   background: var(--c4);
 }
 .cr-card li.is-wait .cr-chip {
-  background: rgba(255, 194, 51, 0.22);
-  color: #8a5a00;
+  background: rgba(var(--c4-rgb), 0.22);
+  color: var(--c4-ink);
 }
 .cr-compare {
   width: min(300px, 100%);
@@ -1006,7 +1017,7 @@ a.card:hover,
   padding: 14px 16px;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 20px 50px rgba(11, 16, 32, 0.18);
+  box-shadow: 0 20px 50px rgba(var(--ink-rgb), 0.18);
   font-size: 12.5px;
 }
 .cr-compare b {
@@ -1044,7 +1055,7 @@ a.card:hover,
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
-  box-shadow: 0 30px 70px rgba(40, 20, 90, 0.12);
+  box-shadow: 0 30px 70px rgba(var(--shadow-rgb), 0.12);
 }
 .map svg {
   display: block;
@@ -1114,11 +1125,11 @@ a.card:hover,
   line-height: 1.3;
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 40px 90px rgba(40, 20, 90, 0.22), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
+  box-shadow: 0 40px 90px rgba(var(--shadow-rgb), 0.22), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
 }
 .wf .pm-top {
-  --pm-line: rgba(11, 16, 32, 0.1);
-  --pm-dim: rgba(11, 16, 32, 0.56);
+  --pm-line: rgba(var(--ink-rgb), 0.1);
+  --pm-dim: rgba(var(--ink-rgb), 0.56);
 }
 .wf-cols {
   display: grid;
@@ -1132,7 +1143,7 @@ a.card:hover,
   gap: 8px;
   padding: 10px;
   border-radius: 10px;
-  background: rgba(11, 16, 32, 0.04);
+  background: rgba(var(--ink-rgb), 0.04);
 }
 .wf-col b {
   font-size: 12px;
@@ -1161,12 +1172,12 @@ a.card:hover,
 .wf-card em {
   padding: 1px 7px;
   border-radius: 999px;
-  background: rgba(255, 194, 51, 0.28);
-  color: #8a5a00;
+  background: rgba(var(--c4-rgb), 0.28);
+  color: var(--c4-ink);
   font-style: normal;
 }
 .wf-card.is-done {
-  border-color: rgba(109, 59, 255, 0.35);
+  border-color: rgba(var(--c3-rgb), 0.35);
   box-shadow: inset 3px 0 0 var(--c3);
 }
 .wf figcaption {
@@ -1269,7 +1280,7 @@ a.card:hover,
   vertical-align: 0.2em;
 }
 .dark .cite {
-  color: var(--c4);
+  color: var(--hl);
 }
 .cite:hover {
   text-decoration: underline;
@@ -1310,7 +1321,7 @@ a.card:hover,
   color: var(--c3);
 }
 .dark .std-tag {
-  color: var(--c4);
+  color: var(--hl);
 }
 .formula {
   display: grid;
@@ -1405,7 +1416,7 @@ a.card:hover,
 }
 .refs li:target {
   color: var(--ink);
-  background: rgba(109, 59, 255, 0.07);
+  background: rgba(var(--c3-rgb), 0.07);
 }
 .refs em {
   font-style: italic;
@@ -1460,7 +1471,7 @@ a.card:hover,
   border-radius: var(--radius);
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 30px 70px rgba(40, 20, 90, 0.1);
+  box-shadow: 0 30px 70px rgba(var(--shadow-rgb), 0.1);
 }
 .field {
   display: flex;
@@ -1509,7 +1520,7 @@ a.card:hover,
 .field textarea:focus {
   background-color: #fff;
   border-color: var(--c3);
-  box-shadow: 0 0 0 4px rgba(109, 59, 255, 0.12);
+  box-shadow: 0 0 0 4px rgba(var(--c3-rgb), 0.12);
 }
 .field [aria-invalid='true'] {
   border-color: var(--c1);
@@ -1535,10 +1546,10 @@ a.card:hover,
   grid-column: 1 / -1;
   padding: 14px 16px;
   border-radius: 10px;
-  background: rgba(109, 59, 255, 0.08);
+  background: rgba(var(--c3-rgb), 0.08);
 }
 .form-status.is-error {
-  background: rgba(255, 90, 31, 0.1);
+  background: rgba(var(--c1-rgb), 0.1);
 }
 .form-status a {
   font-weight: 600;
@@ -1560,7 +1571,7 @@ a.card:hover,
   }
   .hero::after,
   .page-hero::after {
-    background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, 0) 80%);
+    background: linear-gradient(180deg, rgb(var(--bg-rgb)) 30%, rgba(var(--bg-rgb), 0) 80%);
   }
   .hero-ui .pm {
     transform: none;
