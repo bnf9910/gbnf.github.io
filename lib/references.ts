@@ -122,4 +122,16 @@ export const REFERENCES: Reference[] = [
     title: '‘Improving Ratings’: Audit in the British University System',
     source: 'European Review, 5(3)',
   },
+  {
+    authors: 'Davis, F. D.',
+    year: 1989,
+    title: 'Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology',
+    source: 'MIS Quarterly, 13(3)',
+  },
+  {
+    authors: 'Goodhue, D. L., & Thompson, R. L.',
+    year: 1995,
+    title: 'Task-Technology Fit and Individual Performance',
+    source: 'MIS Quarterly, 19(2)',
+  },
 ];

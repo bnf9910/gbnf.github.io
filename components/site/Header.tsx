@@ -20,6 +20,7 @@ export function Header() {
 
   const items = [
     { href: '/services', label: t('services') },
+    { href: '/solutions', label: t('solutions') },
     { href: '/platform', label: t('platform') },
     { href: '/data-science', label: t('method') },
     { href: '/about', label: t('about') },

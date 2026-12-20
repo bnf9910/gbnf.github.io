@@ -17,6 +17,10 @@ Back (what makes it work)
 - Platforms & SaaS: websites, dashboards and subscription products.
 - Infrastructure: servers, storage and security.
 
+## Solutions
+
+B&F builds software to order around a brand's own data and workflow: custom dashboards, workflow tools, data-fit SaaS, and the integrations and data foundation underneath them.
+
 ## Platform
 
 B&F Platform is client software in development: campaigns, content approvals, spend and results on one screen, with the source of every figure.
@@ -29,6 +33,7 @@ B&F publishes how it measures: four levels of evidence (randomised experiment, q
 
 - Home: https://gbnf.kr
 - Services: https://gbnf.kr/services
+- Solutions: https://gbnf.kr/solutions
 - Platform: https://gbnf.kr/platform
 - Data Science: https://gbnf.kr/data-science
 - Studio: https://gbnf.kr/about

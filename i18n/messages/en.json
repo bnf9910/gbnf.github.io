@@ -11,7 +11,8 @@
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close",
-    "home": "B&F home"
+    "home": "B&F home",
+    "solutions": "Solutions"
   },
   "home": {
     "hero": {
@@ -759,6 +760,7 @@
         "AI & automation",
         "Platform or SaaS",
         "Infrastructure",
+        "Custom SaaS or dashboard",
         "B&F Platform demo",
         "Not sure yet"
       ],
@@ -786,5 +788,116 @@
     "contactTitle": "Contact",
     "address": "25, Nonhyeon-ro 160-gil, Gangnam-gu, Seoul, Korea",
     "copyright": "© 2026 B&F Inc."
+  },
+  "solutions": {
+    "label": "Solutions",
+    "title": "SaaS built around your data and the way your team works.",
+    "lede": "Off-the-shelf tools make every brand work the same way. We build software around the data you already have and the workflow your team already follows: a dashboard, an internal tool or a full subscription product.",
+    "cta": "Talk about a solution",
+    "illustration": "Interface illustration of a workflow built to order.",
+    "typesLabel": "What we build",
+    "typesTitle": "Four kinds of solution.",
+    "types": [
+      {
+        "title": "Custom dashboards",
+        "text": "One screen for each role. An owner sees revenue against spend, a manager sees what is waiting for a decision, and every figure links to its source."
+      },
+      {
+        "title": "Workflow software",
+        "text": "Approvals, bookings, follow-ups and reporting, built in the order your team does them, with automation where a step repeats."
+      },
+      {
+        "title": "Data-fit SaaS",
+        "text": "A subscription product designed around your own data model: your services, your funnel, and your definitions of a lead and a sale."
+      },
+      {
+        "title": "Integrations and data foundation",
+        "text": "Connections to the ad platforms, booking systems and CRM you already use, and one warehouse where their records meet."
+      }
+    ],
+    "fitLabel": "Why built to order",
+    "fitTitle": "A tool helps only when it fits the task.",
+    "fitText": "Research on information systems finds that software improves performance when it fits the work people actually do, and that people keep using a tool they find useful and easy to use. Both depend on how closely the tool follows the task.",
+    "fitRefs": [
+      19,
+      20
+    ],
+    "compareLabel": "Compared with off-the-shelf",
+    "compareTitle": "What changes when the software is built around you.",
+    "compareCols": {
+      "topic": "",
+      "shelf": "Off-the-shelf SaaS",
+      "built": "Built around you"
+    },
+    "compare": [
+      {
+        "topic": "Data model",
+        "shelf": "Fixed by the vendor. Your business is mapped onto their fields.",
+        "built": "Fields and records are named the way your business names them."
+      },
+      {
+        "topic": "Workflow",
+        "shelf": "Your team adapts to the tool’s steps.",
+        "built": "The tool follows the steps your team already takes."
+      },
+      {
+        "topic": "Metrics",
+        "shelf": "The vendor’s definitions of a lead, a conversion and revenue.",
+        "built": "Definitions agreed with you, written once and used everywhere."
+      },
+      {
+        "topic": "Integrations",
+        "shelf": "The systems the vendor chose to support.",
+        "built": "The systems you already use."
+      }
+    ],
+    "compareNote": "When an off-the-shelf tool already fits, we say so and set that up instead.",
+    "stepsLabel": "How it is built",
+    "stepsTitle": "From workflow to working software.",
+    "steps": [
+      {
+        "title": "Map",
+        "text": "Who does what, in which order, with which data. Each step’s time and error rate is measured before anything is built."
+      },
+      {
+        "title": "Model",
+        "text": "The records and metrics are defined: what counts as a lead, a booking and a sale, and where each one comes from."
+      },
+      {
+        "title": "Prototype",
+        "text": "A working version of the main path, used by the people who will rely on it, before the rest is built."
+      },
+      {
+        "title": "Build and operate",
+        "text": "Short releases, then monitoring and changes based on how the tool is actually used."
+      }
+    ],
+    "principlesLabel": "Design principles",
+    "principlesTitle": "What every solution is built to hold to.",
+    "principles": [
+      {
+        "title": "Your data model",
+        "text": "The software speaks your business’s language, not a template’s."
+      },
+      {
+        "title": "One definition per metric",
+        "text": "A number means the same thing on every screen and in every report."
+      },
+      {
+        "title": "Access by role",
+        "text": "Each role sees what it needs. Figures are aggregated by default."
+      },
+      {
+        "title": "Measured adoption",
+        "text": "Weekly active use and time saved are tracked after launch. A screen nobody uses is rewritten or removed."
+      }
+    ],
+    "platformLabel": "How this differs from B&F Platform",
+    "platformText": "B&F Platform is our own product for marketing clients, the same for everyone who uses it. A solution is built for one brand, on that brand’s data and workflow.",
+    "platformLink": "About B&F Platform",
+    "homeLabel": "Solutions",
+    "homeTitle": "Software built around your data and your workflow.",
+    "homeText": "Custom dashboards, workflow tools and data-fit SaaS, for brands whose work does not fit an off-the-shelf product.",
+    "homeLink": "See solutions"
   }
 }

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/services',
     ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
+    '/solutions',
     '/platform',
     '/data-science',
     '/about',

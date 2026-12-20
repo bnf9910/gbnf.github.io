@@ -10,6 +10,7 @@ app/
 ├── [locale]/
 │   ├── page.tsx              # 홈 (히어로 + 서비스 + 진행 순서 + Data Science + 스튜디오)
 │   ├── services/             # 서비스 목록, [slug] 상세 (Front 3개, Back 4개)
+│   ├── solutions/            # 브랜드 데이터·워크플로 맞춤 SaaS, 대시보드
 │   ├── platform/             # 고객용 플랫폼 소개 (개발 중)
 │   ├── data-science/         # 근거 수준, 기준 6가지, 테스트 설계, 방법, 용어, 참고 문헌
 │   ├── about/                # 스튜디오 소개

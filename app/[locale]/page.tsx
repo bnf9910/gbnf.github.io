@@ -7,6 +7,7 @@ import { Mesh } from '@/components/site/Mesh';
 import { PhotoRow } from '@/components/site/PhotoRow';
 import { PlatformMock } from '@/components/site/PlatformMock';
 import { ServiceGlyph } from '@/components/site/ServiceGlyph';
+import { WorkflowMock } from '@/components/site/WorkflowMock';
 import { SERVICE_SLUGS, groupOf, type ServiceSlug } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 import workspace from '@/public/media/studio-workspace.jpg';
@@ -110,8 +111,24 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* PROCESS */}
+      {/* SOLUTIONS */}
       <section className="section">
+        <div className="split">
+          <div>
+            <span className="kicker">{t('solutions.homeLabel')}</span>
+            <h2 className="h2">{t('solutions.homeTitle')}</h2>
+            <p className="lead">{t('solutions.homeText')}</p>
+            <Link href="/solutions" className="text-link">
+              {t('solutions.homeLink')}
+              <Arrow />
+            </Link>
+          </div>
+          <WorkflowMock caption={t('solutions.illustration')} />
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="section tint">
         <div className="head">
           <div>
             <span className="kicker">{t('home.process.label')}</span>

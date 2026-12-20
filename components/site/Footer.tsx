@@ -17,6 +17,9 @@ export function Footer() {
               <Link href="/services">{t('nav.services')}</Link>
             </li>
             <li>
+              <Link href="/solutions">{t('nav.solutions')}</Link>
+            </li>
+            <li>
               <Link href="/platform">{t('nav.platform')}</Link>
             </li>
             <li>
