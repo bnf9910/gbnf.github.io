@@ -30,7 +30,7 @@ export function Header() {
     <>
       <header className="bar">
         <Link href="/" className="logo" aria-label={t('home')}>
-          <img src="/bnf-logo-mark-light.png" alt="" width={19} height={24} />
+          <img src="/bnf-mark.png" alt="" width={112} height={163} />
           <span>B&amp;F</span>
         </Link>
 
